@@ -452,7 +452,7 @@
                     <h2 class="text-2xl sm:text-3xl font-bold">4. ทีมแข่งและนักแข่งหลัก ปี 2026</h2>
                 </div>
                 <!-- Search input for teams -->
-                <input type="text" id="team-search" onkeyup="filterTeams()" placeholder="ค้นหาทีมหรือนักแข่ง..." class="bg-f1card border border-f1border px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-f1red text-white w-full sm:w-64">
+                <input type="text" id="team-search" oninput="filterTeams()" placeholder="ค้นหาทีมหรือนักแข่ง..." class="bg-f1card border border-f1border px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-f1red text-white w-full sm:w-64">
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="teams-grid">
@@ -1831,18 +1831,135 @@
             }
         };
 
-        let modalScene, modalCamera, modalRenderer, modalCarGroup, modalAnimId;
+        let modalScene, modalCamera, modalRenderer, modalCarGroup, modalAnimId = null;
         let isPointerDown = false, pointerX = 0, pointerY = 0;
         let targetRotX = 0.2, targetRotY = 0.5, currentRotX = 0.2, currentRotY = 0.5;
         let targetZoom = 5.2, currentZoom = 5.2;
-        let loadedGLBModel = null;
 
-        async function initTeamModal3D() {
+        const MODEL_DIR = './3D%20model/';
+        const DEFAULT_MODEL_FILE = 'carv2.glb';
+        const MODEL_CACHE_LIMIT = 3;           // keep at most N parsed models in GPU memory
+        const teamModelCache = new Map();      // file -> Promise<Object3D> (Map order = LRU order)
+        let modalInitPromise = null;           // ensures the renderer is only created once
+        let modalLoadToken = 0;                // increments on every open/close to drop stale loads
+        let isTeamModalOpen = false;
+        let modalTHREE = null, modalGLTFLoader = null;
+
+        function initTeamModal3D() {
+            if (!modalInitPromise) {
+                modalInitPromise = setupTeamModal3D().catch((err) => {
+                    modalInitPromise = null; // allow a retry on next open
+                    throw err;
+                });
+            }
+            return modalInitPromise;
+        }
+
+        function disposeObject3D(root) {
+            root.traverse((obj) => {
+                if (obj.geometry) obj.geometry.dispose();
+                const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+                mats.forEach((mat) => {
+                    for (const value of Object.values(mat)) {
+                        if (value && value.isTexture) value.dispose();
+                    }
+                    mat.dispose();
+                });
+            });
+        }
+
+        function normalizeCarModel(model) {
+            const THREE = modalTHREE;
+            let bounds = new THREE.Box3().setFromObject(model);
+            let size = bounds.getSize(new THREE.Vector3());
+            if (size.z > size.x) model.rotation.y = Math.PI / 2;
+            bounds.setFromObject(model);
+            size = bounds.getSize(new THREE.Vector3());
+            const modelScale = 4.2 / Math.max(size.x, size.y, size.z);
+            model.scale.setScalar(modelScale);
+            model.updateMatrixWorld(true);
+            bounds.setFromObject(model);
+            const center = bounds.getCenter(new THREE.Vector3());
+            model.position.set(-center.x, -bounds.min.y, -center.z);
+            return model;
+        }
+
+        // Loads a GLB once and reuses it; evicts (and frees GPU memory of) the least recently used model.
+        function loadCarModel(file) {
+            if (teamModelCache.has(file)) {
+                const cached = teamModelCache.get(file);
+                teamModelCache.delete(file);
+                teamModelCache.set(file, cached);
+                return cached;
+            }
+            const promise = new Promise((resolve, reject) => {
+                new modalGLTFLoader().load(MODEL_DIR + file, (gltf) => resolve(normalizeCarModel(gltf.scene)), undefined, reject);
+            });
+            promise.catch(() => teamModelCache.delete(file));
+            teamModelCache.set(file, promise);
+
+            while (teamModelCache.size > MODEL_CACHE_LIMIT) {
+                const [oldFile, oldPromise] = teamModelCache.entries().next().value;
+                teamModelCache.delete(oldFile);
+                oldPromise.then((model) => {
+                    // Only free it if it is not currently displayed (directly or as a clone source).
+                    if (!model.parent) disposeObject3D(model);
+                }).catch(() => {});
+            }
+            return promise;
+        }
+
+        function clearModalCar() {
+            if (!modalCarGroup) return;
+            for (const child of [...modalCarGroup.children]) {
+                modalCarGroup.remove(child);
+                if (child.userData.disposeOnRemove) {
+                    disposeObject3D(child);
+                } else if (child.userData.ownedMaterials) {
+                    child.userData.ownedMaterials.forEach((m) => m.dispose());
+                }
+            }
+        }
+
+        function startModalLoop() {
+            if (modalAnimId === null && modalRenderer) modalAnimId = requestAnimationFrame(animateModal);
+        }
+
+        function stopModalLoop() {
+            if (modalAnimId !== null) cancelAnimationFrame(modalAnimId);
+            modalAnimId = null;
+        }
+
+        function animateModal() {
+            modalAnimId = requestAnimationFrame(animateModal);
+
+            currentRotX += (targetRotX - currentRotX) * 0.08;
+            currentRotY += (targetRotY - currentRotY) * 0.08;
+            currentZoom += (targetZoom - currentZoom) * 0.08;
+
+            if (!isPointerDown) {
+                targetRotY += 0.002;
+            }
+
+            if (modalCarGroup) {
+                modalCarGroup.rotation.x = currentRotX;
+                modalCarGroup.rotation.y = currentRotY;
+            }
+
+            modalCamera.position.z = currentZoom;
+            modalCamera.lookAt(0, 0.4, 0);
+
+            modalRenderer.render(modalScene, modalCamera);
+        }
+
+        async function setupTeamModal3D() {
             const viewport = document.getElementById('modal-3d-viewport');
-            if (!viewport || modalRenderer) return;
+            if (!viewport) throw new Error('modal-3d-viewport not found');
 
             const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
             const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
+            modalTHREE = THREE;
+            modalGLTFLoader = GLTFLoader;
 
             modalScene = new THREE.Scene();
             modalCamera = new THREE.PerspectiveCamera(35, viewport.clientWidth / viewport.clientHeight, 0.1, 50);
@@ -1881,31 +1998,6 @@
             modalCarGroup = new THREE.Group();
             modalScene.add(modalCarGroup);
 
-            // Try loading GLTF model or fallback to procedural model
-            const loader = new GLTFLoader();
-            loader.load('./3D%20model/carv2.glb', (gltf) => {
-                const model = gltf.scene;
-                let bounds = new THREE.Box3().setFromObject(model);
-                let size = bounds.getSize(new THREE.Vector3());
-                if (size.z > size.x) model.rotation.y = Math.PI / 2;
-                bounds.setFromObject(model);
-                size = bounds.getSize(new THREE.Vector3());
-                const modelScale = 4.2 / Math.max(size.x, size.y, size.z);
-                model.scale.setScalar(modelScale);
-                model.updateMatrixWorld(true);
-                bounds.setFromObject(model);
-                const center = bounds.getCenter(new THREE.Vector3());
-                model.position.set(-center.x, -bounds.min.y, -center.z);
-
-                loadedGLBModel = model;
-                const loadingElem = document.getElementById('modal-3d-loading');
-                if (loadingElem) loadingElem.style.display = 'none';
-            }, undefined, (err) => {
-                console.warn('GLB load error for modal, using procedural mesh', err);
-                const loadingElem = document.getElementById('modal-3d-loading');
-                if (loadingElem) loadingElem.style.display = 'none';
-            });
-
             // Pointer Orbit Controls
             viewport.addEventListener('pointerdown', (e) => {
                 isPointerDown = true;
@@ -1940,35 +2032,9 @@
                 modalRenderer.setSize(w, h, false);
             });
             resizeObserver.observe(viewport);
-
-            function animateModal() {
-                modalAnimId = requestAnimationFrame(animateModal);
-
-                currentRotX += (targetRotX - currentRotX) * 0.08;
-                currentRotY += (targetRotY - currentRotY) * 0.08;
-                currentZoom += (targetZoom - currentZoom) * 0.08;
-
-                if (!isPointerDown) {
-                    targetRotY += 0.002;
-                }
-
-                if (modalCarGroup) {
-                    modalCarGroup.rotation.x = currentRotX;
-                    modalCarGroup.rotation.y = currentRotY;
-                }
-
-                modalCamera.position.z = currentZoom;
-                modalCamera.lookAt(0, 0.4, 0);
-
-                modalRenderer.render(modalScene, modalCamera);
-            }
-            animateModal();
         }
 
-        function createProceduralCarMesh(teamKey) {
-            const THREE = window.THREE_MODULE;
-            if (!THREE) return new THREE.Group();
-
+        function createProceduralCarMesh(THREE, teamKey) {
             const info = team3DData[teamKey] || team3DData.redbull;
             const carGroup = new THREE.Group();
 
@@ -2034,9 +2100,13 @@
             const info = team3DData[teamKey];
             if (!info) return;
 
+            // Every open gets a token; a load that finishes after another open/close is discarded.
+            const token = ++modalLoadToken;
+            const isCurrent = () => token === modalLoadToken && isTeamModalOpen;
+
             document.getElementById('modal-team-title').innerText = info.title;
             document.getElementById('modal-team-pu').innerText = info.pu;
-            
+
             const badge = document.getElementById('modal-team-badge');
             badge.className = `w-4 h-4 rounded-full ring-2 ${info.ringClass}`;
 
@@ -2049,88 +2119,80 @@
 
             const modal = document.getElementById('team-3d-modal');
             modal.classList.remove('hidden');
+            isTeamModalOpen = true;
 
             const loadingElem = document.getElementById('modal-3d-loading');
             if (loadingElem) loadingElem.style.display = 'flex';
 
-            await initTeamModal3D();
-
-            while (modalCarGroup.children.length) {
-                const child = modalCarGroup.children.pop();
-                if (child.geometry) child.geometry.dispose();
-            }
-
-            const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-
-            const renderDefaultModel = () => {
-                if (loadedGLBModel) {
-                    const carModel = loadedGLBModel.clone(true);
-                    const teamMat = new THREE.MeshStandardMaterial({
-                        color: info.color,
-                        metalness: 0.5,
-                        roughness: 0.35
-                    });
-                    carModel.traverse((child) => {
-                        if (child.isMesh) {
-                            if (!child.name.toLowerCase().includes('tire') && !child.name.toLowerCase().includes('wheel') && !child.name.toLowerCase().includes('carbon')) {
-                                child.material = teamMat;
-                            }
-                        }
-                    });
-                    modalCarGroup.add(carModel);
-                } else {
-                    window.THREE_MODULE = THREE;
-                    const pCar = createProceduralCarMesh(teamKey);
-                    modalCarGroup.add(pCar);
-                }
-                if (loadingElem) loadingElem.style.display = 'none';
-            };
-
-            if (info.modelPath) {
-                const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
-                const loader = new GLTFLoader();
-                
-                const tryLoadPath = (path, fallbackPath) => {
-                    loader.load(path, (gltf) => {
-                        const carModel = gltf.scene;
-                        let bounds = new THREE.Box3().setFromObject(carModel);
-                        let size = bounds.getSize(new THREE.Vector3());
-                        if (size.z > size.x) carModel.rotation.y = Math.PI / 2;
-                        bounds.setFromObject(carModel);
-                        size = bounds.getSize(new THREE.Vector3());
-                        const modelScale = 4.2 / Math.max(size.x, size.y, size.z);
-                        carModel.scale.setScalar(modelScale);
-                        carModel.updateMatrixWorld(true);
-                        bounds.setFromObject(carModel);
-                        const center = bounds.getCenter(new THREE.Vector3());
-                        carModel.position.set(-center.x, -bounds.min.y, -center.z);
-
-                        modalCarGroup.add(carModel);
-                        if (loadingElem) loadingElem.style.display = 'none';
-                    }, undefined, (err) => {
-                        if (fallbackPath) {
-                            tryLoadPath(fallbackPath, null);
-                        } else {
-                            console.warn(`Could not load custom model ${info.modelPath}, rendering default model.`, err);
-                            renderDefaultModel();
-                        }
-                    });
-                };
-
-                tryLoadPath(info.modelPath, `./3D%20model/${info.modelPath}`);
-            } else {
-                renderDefaultModel();
-            }
-
             targetRotX = 0.2;
             targetRotY = 0.5;
             targetZoom = 5.2;
+
+            try {
+                await initTeamModal3D();
+            } catch (err) {
+                console.error('Unable to initialize the team 3D viewer:', err);
+                if (loadingElem && token === modalLoadToken) loadingElem.style.display = 'none';
+                return;
+            }
+            if (!isCurrent()) return;
+
+            clearModalCar();
+            startModalLoop();
+
+            let carObject = null;
+            try {
+                if (!info.modelPath) throw new Error('No team model configured');
+                const model = await loadCarModel(info.modelPath);
+                if (!isCurrent()) return;
+                carObject = model;
+            } catch (err) {
+                if (!isCurrent()) return;
+                console.warn(`Could not load team model ${info.modelPath}, falling back to default model.`, err);
+                try {
+                    const base = await loadCarModel(DEFAULT_MODEL_FILE);
+                    if (!isCurrent()) return;
+                    // Recolor a clone of the shared default model; the clone owns only its new material.
+                    const teamMat = new modalTHREE.MeshStandardMaterial({ color: info.color, metalness: 0.5, roughness: 0.35 });
+                    carObject = base.clone(true);
+                    carObject.userData = { ownedMaterials: [teamMat] };
+                    carObject.traverse((child) => {
+                        if (!child.isMesh) return;
+                        const name = child.name.toLowerCase();
+                        if (!name.includes('tire') && !name.includes('wheel') && !name.includes('carbon')) {
+                            child.material = teamMat;
+                        }
+                    });
+                } catch (fallbackErr) {
+                    if (!isCurrent()) return;
+                    console.warn('Default GLB also failed, using procedural mesh.', fallbackErr);
+                    carObject = createProceduralCarMesh(modalTHREE, teamKey);
+                    carObject.userData.disposeOnRemove = true;
+                }
+            }
+
+            // A cached model may still be attached elsewhere only if it is this group; clear just in case.
+            clearModalCar();
+            modalCarGroup.add(carObject);
+            if (loadingElem) loadingElem.style.display = 'none';
         }
 
         function closeTeam3DModal() {
             const modal = document.getElementById('team-3d-modal');
             if (modal) modal.classList.add('hidden');
+            isTeamModalOpen = false;
+            modalLoadToken++;          // cancel any in-flight load for this modal
+            isPointerDown = false;
+            stopModalLoop();           // don't keep rendering while hidden
         }
+
+        // Close with Escape or by clicking the dark backdrop.
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isTeamModalOpen) closeTeam3DModal();
+        });
+        document.getElementById('team-3d-modal')?.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeTeam3DModal();
+        });
 
         window.openTeam3D = openTeam3D;
         window.closeTeam3DModal = closeTeam3DModal;
