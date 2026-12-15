@@ -1,0 +1,221 @@
+[
+  {
+    "slug": "active-aero",
+    "term": "Active Aero",
+    "thai": "ปีกปรับได้",
+    "definition": "ปีกหน้าและปีกหลังที่ปรับมุมได้ ลดลมต้านบนทางตรง และเพิ่มแรงกดในโค้ง ใช้ตั้งแต่ปี 2026",
+    "featured": false,
+    "seeAlso": "/rules-2026/"
+  },
+  {
+    "slug": "backmarker",
+    "term": "Backmarker",
+    "thai": "รถท้ายขบวน",
+    "definition": "รถที่ช้ากว่ามากจนถูกรถคันนำวิ่งตามทันและกำลังจะถูกแซงไปหนึ่งรอบ",
+    "featured": false
+  },
+  {
+    "slug": "box-box",
+    "term": "Box, box",
+    "thai": "เข้าพิท",
+    "definition": "คำที่ทีมพูดทางวิทยุเพื่อเรียกนักแข่งให้เข้าพิทรอบนี้",
+    "featured": true,
+    "seeAlso": "/tyres/"
+  },
+  {
+    "slug": "chequered-flag",
+    "term": "Chequered Flag",
+    "thai": "ธงตาหมากรุก",
+    "definition": "ธงลายขาวดำที่โบกเมื่อจบการแข่งหรือจบช่วงนั้น",
+    "featured": false,
+    "seeAlso": "/flags/"
+  },
+  {
+    "slug": "constructor",
+    "term": "Constructor",
+    "thai": "ทีมผู้สร้างรถ",
+    "definition": "ชื่อทางการของทีม เพราะทุกทีมต้องสร้างรถเอง แชมป์ทีมจึงเรียกว่า Constructors' Championship",
+    "featured": false,
+    "seeAlso": "/points/"
+  },
+  {
+    "slug": "dirty-air",
+    "term": "Dirty Air",
+    "thai": "ลมปั่นป่วน",
+    "definition": "ลมที่ปั่นป่วนหลังรถคันหน้า ทำให้รถคันที่ตามติดๆ เกาะโค้งได้แย่ลง",
+    "featured": false
+  },
+  {
+    "slug": "dnf",
+    "term": "DNF",
+    "thai": "ไม่จบการแข่ง",
+    "definition": "ย่อจาก Did Not Finish คือออกจากการแข่งกลางทาง เช่น รถเสียหรือชน",
+    "featured": true
+  },
+  {
+    "slug": "downforce",
+    "term": "Downforce",
+    "thai": "แรงกด",
+    "definition": "แรงจากลมที่กดรถลงกับถนน ทำให้เกาะโค้งได้เร็วขึ้น",
+    "featured": false,
+    "seeAlso": "/rules-2026/#car"
+  },
+  {
+    "slug": "drs",
+    "term": "DRS",
+    "thai": "ปีกช่วยแซงแบบเดิม",
+    "definition": "ระบบเปิดปีกหลังเพื่อลดลมต้านที่ใช้จนถึงปี 2025 ปี 2026 ถูกแทนด้วยปีกปรับได้และโหมดแซง",
+    "featured": false,
+    "seeAlso": "/rules-2026/"
+  },
+  {
+    "slug": "formation-lap",
+    "term": "Formation Lap",
+    "thai": "รอบอุ่นเครื่อง",
+    "definition": "รอบช้าๆ ก่อนออกสตาร์ทเพื่ออุ่นยางและเบรก แล้วกลับมาจอดที่ช่องสตาร์ท",
+    "featured": false
+  },
+  {
+    "slug": "grand-prix",
+    "term": "Grand Prix",
+    "thai": "กรังด์ปรีซ์",
+    "definition": "ชื่อเรียกการแข่งแต่ละสนาม เช่น กรังด์ปรีซ์ญี่ปุ่น",
+    "featured": false
+  },
+  {
+    "slug": "grid",
+    "term": "Grid",
+    "thai": "กริดสตาร์ท",
+    "definition": "ช่องจอดเรียงแถวตอนออกสตาร์ท ลำดับมาจากผลรอบคัดเลือก",
+    "featured": false
+  },
+  {
+    "slug": "lap",
+    "term": "Lap",
+    "thai": "รอบ",
+    "definition": "การวิ่งครบ 1 รอบสนาม การแข่งหนึ่งครั้งมีหลายสิบรอบ",
+    "featured": false
+  },
+  {
+    "slug": "lights-out",
+    "term": "Lights Out",
+    "thai": "ไฟดับ ออกตัว",
+    "definition": "ไฟแดงบนเสาสตาร์ทดับลงพร้อมกัน คือสัญญาณเริ่มแข่ง",
+    "featured": false
+  },
+  {
+    "slug": "overcut",
+    "term": "Overcut",
+    "thai": "โอเวอร์คัต",
+    "definition": "อยู่บนสนามนานกว่าคู่แข่งแล้วเข้าพิททีหลัง หวังทำเวลาแซงตอนอีกคันเข้าพิท",
+    "featured": false,
+    "seeAlso": "/tyres/"
+  },
+  {
+    "slug": "overtake-mode",
+    "term": "Overtake Mode",
+    "thai": "โหมดแซง",
+    "definition": "พลังไฟฟ้าพิเศษให้รถที่ตามคันหน้าไม่เกิน 1 วินาที ใช้ตั้งแต่ปี 2026",
+    "featured": false,
+    "seeAlso": "/rules-2026/"
+  },
+  {
+    "slug": "paddock",
+    "term": "Paddock",
+    "thai": "แพดด็อก",
+    "definition": "พื้นที่หลังพิทที่เป็นที่ทำงานของทีมและสื่อ",
+    "featured": false
+  },
+  {
+    "slug": "penalty",
+    "term": "Penalty",
+    "thai": "บทลงโทษ",
+    "definition": "โทษเมื่อทำผิดกติกา",
+    "featured": false
+  },
+  {
+    "slug": "pit-lane",
+    "term": "Pit Lane",
+    "thai": "ช่องพิท",
+    "definition": "ถนนเลียบสนามที่มีช่องจอดของแต่ละทีม",
+    "featured": false
+  },
+  {
+    "slug": "pit-stop",
+    "term": "Pit Stop",
+    "thai": "พิทสต็อป",
+    "definition": "การเข้าช่องพิทเพื่อเปลี่ยนยาง ทีมงานทำเสร็จในไม่กี่วินาที",
+    "featured": true,
+    "seeAlso": "/tyres/"
+  },
+  {
+    "slug": "pole-position",
+    "term": "Pole Position",
+    "thai": "โพล",
+    "definition": "ตำแหน่งออกสตาร์ทที่ 1 ได้จากการทำเวลาเร็วที่สุดในรอบคัดเลือก",
+    "featured": true,
+    "seeAlso": "/points/#weekend"
+  },
+  {
+    "slug": "podium",
+    "term": "Podium",
+    "thai": "โพเดียม",
+    "definition": "แท่นรับรางวัลของ 3 อันดับแรก",
+    "featured": false
+  },
+  {
+    "slug": "qualifying",
+    "term": "Qualifying",
+    "thai": "รอบคัดเลือก",
+    "definition": "การจับเวลาเพื่อจัดลำดับออกสตาร์ท แบ่งเป็น Q1, Q2 และ Q3",
+    "featured": false,
+    "seeAlso": "/points/#weekend"
+  },
+  {
+    "slug": "red-flag",
+    "term": "Red Flag",
+    "thai": "ธงแดง",
+    "definition": "หยุดการแข่งชั่วคราวเพราะสนามไม่ปลอดภัย",
+    "featured": false,
+    "seeAlso": "/flags/"
+  },
+  {
+    "slug": "safety-car",
+    "term": "Safety Car",
+    "thai": "รถนำปลอดภัย",
+    "definition": "รถที่ออกมานำขบวนเมื่อมีอุบัติเหตุ ทุกคันต้องวิ่งตามและห้ามแซง",
+    "featured": false
+  },
+  {
+    "slug": "sprint",
+    "term": "Sprint",
+    "thai": "สปรินต์",
+    "definition": "การแข่งระยะสั้นราว 100 กม. ในบางสนาม ให้คะแนน 8 อันดับแรก",
+    "featured": false,
+    "seeAlso": "/points/"
+  },
+  {
+    "slug": "stint",
+    "term": "Stint",
+    "thai": "ช่วงยาง",
+    "definition": "ช่วงที่วิ่งด้วยยางชุดเดียวกัน ตั้งแต่ใส่จนถึงเข้าพิทครั้งถัดไป",
+    "featured": false,
+    "seeAlso": "/tyres/"
+  },
+  {
+    "slug": "undercut",
+    "term": "Undercut",
+    "thai": "อันเดอร์คัต",
+    "definition": "เข้าพิทก่อนคู่แข่ง ใช้ยางใหม่ทำเวลา แล้วขึ้นนำตอนคู่แข่งเข้าพิททีหลัง",
+    "featured": true,
+    "seeAlso": "/tyres/"
+  },
+  {
+    "slug": "vsc",
+    "term": "VSC",
+    "thai": "เซฟตี้คาร์เสมือน",
+    "definition": "ย่อจาก Virtual Safety Car ทุกคันต้องวิ่งช้าลงตามที่กำหนดโดยไม่มีรถนำ และห้ามแซง",
+    "featured": true,
+    "seeAlso": "/flags/"
+  }
+]

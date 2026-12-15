@@ -1,0 +1,99 @@
+[
+  {
+    "id": "yellow",
+    "thai": "ธงเหลือง",
+    "english": "Yellow Flag",
+    "meaning": "มีอันตรายข้างหน้า เช่น รถจอดข้างทาง ต้องชะลอและห้ามแซงในช่วงนั้น",
+    "swatchClass": "bg-yellow-400",
+    "featured": true
+  },
+  {
+    "id": "red",
+    "thai": "ธงแดง",
+    "english": "Red Flag",
+    "meaning": "หยุดการแข่งชั่วคราว เพราะสนามไม่ปลอดภัยพอจะแข่งต่อ ทุกคันต้องกลับเข้าพิท",
+    "swatchClass": "bg-red-600",
+    "featured": true
+  },
+  {
+    "id": "green",
+    "thai": "ธงเขียว",
+    "english": "Green Flag",
+    "meaning": "พ้นจุดอันตรายแล้ว กลับมาแข่งได้ตามปกติ",
+    "swatchClass": "bg-emerald-500",
+    "featured": true
+  },
+  {
+    "id": "blue",
+    "thai": "ธงฟ้า",
+    "english": "Blue Flag",
+    "meaning": "รถที่เร็วกว่าและนำอยู่หนึ่งรอบกำลังจะแซงขึ้นมา ต้องหลีกทางให้",
+    "swatchClass": "bg-blue-500",
+    "featured": true
+  },
+  {
+    "id": "chequered",
+    "thai": "ธงตาหมากรุก",
+    "english": "Chequered Flag",
+    "meaning": "จบการแข่งหรือจบช่วงนั้นแล้ว",
+    "swatchClass": "flag-chequered",
+    "featured": true
+  },
+  {
+    "id": "double-yellow",
+    "thai": "ธงเหลืองโบก 2 ผืน",
+    "english": "Double Yellow",
+    "meaning": "ชะลอมากและเตรียมหยุดได้ทุกเมื่อ (ถ้าโบก 1 ผืน: ชะลอ ห้ามแซง)",
+    "swatchClass": "flag-double-yellow",
+    "featured": false
+  },
+  {
+    "id": "vsc",
+    "thai": "เซฟตี้คาร์เสมือน",
+    "english": "Virtual Safety Car",
+    "meaning": "ไม่มีรถออกมานำ แต่ทุกคันต้องวิ่งช้าลงตามเวลาที่กำหนด และห้ามแซง",
+    "swatchClass": "bg-yellow-400",
+    "swatchText": "VSC",
+    "featured": false
+  },
+  {
+    "id": "black",
+    "thai": "ธงดำ",
+    "english": "Black Flag",
+    "meaning": "ถูกตัดสิทธิ์ ต้องเข้าพิททันที",
+    "swatchClass": "bg-black border border-zinc-500",
+    "featured": false
+  },
+  {
+    "id": "black-white",
+    "thai": "ธงดำขาวแบ่งครึ่งทแยง",
+    "english": "Black and White Flag",
+    "meaning": "เตือนเรื่องขับไม่สุภาพ",
+    "swatchClass": "flag-black-white",
+    "featured": false
+  },
+  {
+    "id": "black-orange",
+    "thai": "ธงดำมีวงกลมสีส้ม",
+    "english": "Black Flag with Orange Disc",
+    "meaning": "รถมีปัญหาเครื่องกลที่อาจอันตราย ต้องเข้าพิท",
+    "swatchClass": "flag-black-orange",
+    "featured": false
+  },
+  {
+    "id": "red-yellow",
+    "thai": "ธงลายแดงเหลือง",
+    "english": "Red and Yellow Striped Flag",
+    "meaning": "พื้นสนามลื่น เช่น มีน้ำมันหรือเศษวัสดุ",
+    "swatchClass": "flag-red-yellow",
+    "featured": false
+  },
+  {
+    "id": "white",
+    "thai": "ธงขาว",
+    "english": "White Flag",
+    "meaning": "มีรถที่วิ่งช้ามากอยู่ข้างหน้า เช่น รถเซฟตี้คาร์หรือรถพยาบาล",
+    "swatchClass": "bg-white",
+    "featured": false
+  }
+]

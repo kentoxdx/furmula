@@ -1,0 +1,21 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import TeamGrid from '../../components/TeamGrid.astro';
+import Champions2026 from '../../components/Champions2026.astro';
+import TeamModal3D from '../../components/TeamModal3D.astro';
+---
+<SubPage pageId="teams">
+  <Fragment slot="summary">ปี 2026 มี 11 ทีม ทีมละ 2 คน ยังไม่มีทีมในใจ ลองอ่านบรรทัด "เด่นเรื่อง" ของแต่ละทีม แล้วเลือกเชียร์ทีมที่ชอบได้เลย</Fragment>
+  <Section id="teams">
+    <SectionHeading id="h-teams">11 ทีมและนักแข่งปี 2026</SectionHeading>
+    <div class="mb-4 max-w-2xl space-y-3 text-base leading-relaxed text-zinc-300">
+      <p>แต่ละทีมมีสีรถเป็นเอกลักษณ์ ดูสีก็พอรู้ว่าคันไหนทีมอะไร บางทีมสร้างเครื่องยนต์เอง บางทีมซื้อเครื่องยนต์จากทีมอื่นมาใช้</p>
+      <p>คนไทยมีเหตุผลพิเศษให้เชียร์ <strong class="text-white">Alex Albon</strong> แห่งทีม Williams เพราะลงแข่งในนามประเทศไทย</p>
+    </div>
+    <Champions2026 />
+    <TeamGrid variant="full" />
+  </Section>
+  <TeamModal3D />
+</SubPage>

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Class names that live in data files / scripts must be scanned too. */
+@source "../data";
+@source "../scripts";
+/* The legacy single-file site (kept only for reference) must not feed the build. */
+@source not "../../index.html";
+
+@theme {
+  --color-f1red: #E10600;
+  --color-f1dark: #101015;
+  --color-f1card: #181820;
+  --color-f1border: #2a2a35;
+  --font-sans: 'Kanit', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-f1border);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-zinc-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Visible keyboard focus everywhere (ia.md 3.4). */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-f1red);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  html {
+    background-color: #0b0b0e;
+  }
+
+  body {
+    background-color: #101015;
+    background-image: radial-gradient(#1d1d27 1px, transparent 0);
+    background-size: 16px 16px;
+    color: #e4e4e7;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Flag swatches that need more than one colour (kept out of inline style for the CSP). */
+  .flag-chequered {
+    background-color: #fff;
+    background-image: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0);
+    background-size: 12px 12px;
+  }
+  .flag-double-yellow {
+    background-image: linear-gradient(90deg, #facc15 0 45%, transparent 45% 55%, #facc15 55%);
+  }
+  .flag-black-white {
+    background-image: linear-gradient(135deg, #000 50%, #fff 50%);
+  }
+  .flag-black-orange {
+    background-color: #000;
+    background-image: radial-gradient(circle, #f97316 0 32%, transparent 33%);
+  }
+  .flag-red-yellow {
+    background-image: repeating-linear-gradient(90deg, #facc15 0 6px, #dc2626 6px 12px);
+  }
+
+  /* Horizontal chip rail: hide the scrollbar but keep it scrollable. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .car-poster {
+    background-image: radial-gradient(ellipse at 50% 60%, #17212b 0%, #090b10 70%);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #101015;
+}
+::-webkit-scrollbar-thumb {
+  background: #e10600;
+  border-radius: 4px;
+}

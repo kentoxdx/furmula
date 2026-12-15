@@ -1,0 +1,14 @@
+---
+import facts from '../data/quickFacts.json';
+---
+<ul class="mb-4 grid grid-cols-2 gap-2 sm:mb-6 sm:gap-4 lg:grid-cols-4">
+  {facts.map((fact) => (
+    <li class="rounded-xl border border-f1border bg-f1card p-3 sm:p-4">
+      <p class="text-2xl font-bold tabular-nums text-f1red">{fact.value} <span class="text-base text-white">{fact.unit}</span></p>
+      <p class="mt-1 text-sm leading-relaxed text-zinc-300">{fact.label}</p>
+    </li>
+  ))}
+</ul>
+<div class="max-w-2xl text-base leading-relaxed text-zinc-300">
+  <p><strong class="text-white">เข้าเส้นชัยใน 10 อันดับแรกถึงได้คะแนน</strong> ที่ 1 ได้มากสุด แล้วไล่ลดลงไปเรื่อยๆ <a href="#weekend" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:text-red-300">ดูวิธีนับคะแนน ↓</a></p>
+</div>

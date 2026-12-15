@@ -1,0 +1,41 @@
+---
+import '@fontsource/kanit/400.css';
+import '@fontsource/kanit/600.css';
+import '@fontsource/kanit/700.css';
+import '../styles/global.css';
+import kanitThai400 from '@fontsource/kanit/files/kanit-thai-400-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: object | object[];
+}
+const props = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="th" class="motion-safe:scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href={kanitThai400} as="font" type="font/woff2" crossorigin />
+  <Seo {...props} />
+</head>
+<body class="flex min-h-screen flex-col selection:bg-f1red selection:text-white">
+  <span data-top-sentinel class="pointer-events-none absolute left-0 top-0 h-[100vh] w-px" aria-hidden="true"></span>
+  <Header />
+  <slot name="chips" />
+  <main id="top" tabindex="-1" class="grow outline-none">
+    <slot />
+  </main>
+  <Footer />
+  <BackToTop />
+</body>
+</html>

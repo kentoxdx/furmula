@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import ChipNav from '../components/ChipNav.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SummaryBox from '../components/ui/SummaryBox.astro';
+import ReadMore from '../components/ui/ReadMore.astro';
+import ReadMoreLink from '../components/ui/ReadMoreLink.astro';
+import Quick from '../components/Quick.astro';
+import Weekend from '../components/Weekend.astro';
+import PointsTable from '../components/PointsTable.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import Champions2026 from '../components/Champions2026.astro';
+import TyreSelector from '../components/TyreSelector.astro';
+import FlagList from '../components/FlagList.astro';
+import Watch from '../components/Watch.astro';
+import CarExplorer from '../components/CarExplorer.astro';
+import Overtake2026 from '../components/Overtake2026.astro';
+import OvertakeTech from '../components/OvertakeTech.astro';
+import Undercut from '../components/Undercut.astro';
+import Faq from '../components/Faq.astro';
+import GlossaryList from '../components/GlossaryList.astro';
+import Donate from '../components/Donate.astro';
+import TeamModal3D from '../components/TeamModal3D.astro';
+import sections from '../data/sections.json';
+import pages from '../data/pages.json';
+import faq from '../data/faq.json';
+import glossary from '../data/glossary.json';
+
+const home = pages.find((p) => p.id === 'home')!;
+const s = Object.fromEntries(sections.map((section) => [section.id, section]));
+const abs = (path: string) => new URL(path, Astro.site).href;
+const base = import.meta.env.BASE_URL;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${abs('/')}#website`,
+    name: "F1 Beginner's Guide",
+    alternateName: 'คู่มือดู F1 ฉบับมือใหม่',
+    url: abs('/'),
+    inLanguage: 'th',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
+---
+<Base title={home.title} description={home.description} type="website" jsonLd={jsonLd}>
+  <ChipNav slot="chips" items={sections} />
+  <Hero />
+
+  <Section id="quick">
+    <SectionHeading id="h-quick" number={1} level="basic">{s.quick.title}</SectionHeading>
+    <SummaryBox>F1 คือการแข่งรถที่เร็วที่สุดในโลก มีรถ 22 คันจาก 11 ทีม ปี 2026 แข่ง 22 สนาม ใครเก็บคะแนนรวมได้มากที่สุดตอนจบปีคือแชมป์</SummaryBox>
+    <Quick />
+  </Section>
+
+  <Section id="weekend">
+    <SectionHeading id="h-weekend" number={2} level="basic">{s.weekend.title}</SectionHeading>
+    <SummaryBox>ทุกสนามแข่ง 3 วัน (ศุกร์ เสาร์ อาทิตย์) วันศุกร์ซ้อม วันเสาร์จับเวลาหาตำแหน่งออกสตาร์ท และวันอาทิตย์คือแข่งจริง ถ้าดูได้วันเดียว ให้ดูวันอาทิตย์</SummaryBox>
+    <Weekend variant="summary" />
+    <div class="mt-10 max-w-3xl">
+      <h3 class="mb-2 text-lg font-bold text-white sm:text-xl">นับคะแนนยังไง ใครเป็นแชมป์</h3>
+      <p class="mb-4 text-base leading-relaxed text-zinc-300">ทุกสนาม 10 อันดับแรกได้คะแนน ที่ 1 ได้ 25 คะแนน แล้วรวมคะแนนทุกสนามทั้งปี ใครได้มากสุดคือแชมป์</p>
+      <PointsTable kind="race" caption="คะแนนการแข่งหลัก (วันอาทิตย์)" />
+    </div>
+    <div class="mt-6 max-w-3xl space-y-2">
+      <ReadMore title="คะแนน Sprint">
+        <p class="mb-3">การแข่ง Sprint ให้คะแนน 8 อันดับแรก และได้น้อยกว่า</p>
+        <PointsTable kind="sprint" caption="คะแนน Sprint" />
+      </ReadMore>
+      <ReadMore title="Q1 Q2 Q3 คัดคนออกยังไง">
+        รอบคัดเลือกปี 2026 มีรถ 22 คัน Q1 ตัดออก 6 คัน, Q2 ตัดออกอีก 6 คัน และเหลือ 10 คันใน Q3
+      </ReadMore>
+    </div>
+    <ReadMoreLink href="/points/">อ่านเต็มเรื่องคะแนน</ReadMoreLink>
+  </Section>
+
+  <Section id="teams">
+    <SectionHeading id="h-teams" number={3} level="basic">{s.teams.title}</SectionHeading>
+    <SummaryBox>ปี 2026 มี 11 ทีม ทีมละ 2 คน ยังไม่มีทีมในใจ ลองอ่านบรรทัด "เด่นเรื่อง" ของแต่ละทีม แล้วเลือกเชียร์ทีมที่ชอบได้เลย</SummaryBox>
+    <Champions2026 />
+    <p class="mb-4 max-w-2xl text-base leading-relaxed text-zinc-300">คนไทยมีเหตุผลพิเศษให้เชียร์ <strong class="text-white">Alex Albon</strong> แห่งทีม Williams เพราะลงแข่งในนามประเทศไทย</p>
+    <TeamGrid variant="compact" />
+    <ReadMoreLink href="/teams/">ดูข้อมูลทีมเต็ม</ReadMoreLink>
+  </Section>
+
+  <Section id="tyres">
+    <SectionHeading id="h-tyres" number={4} level="basic">{s.tyres.title}</SectionHeading>
+    <SummaryBox>ยางนิ่มเร็วแต่สึกไว ยางแข็งช้ากว่าแต่ทน ทุกคันจึงต้องเข้าพิทเปลี่ยนยางกลางการแข่ง และการเลือกว่าจะเปลี่ยนตอนไหนคือเกมวางแผนที่ทำให้ F1 สนุก</SummaryBox>
+    <div class="grid gap-6 lg:grid-cols-5">
+      <div class="lg:col-span-3"><TyreSelector /></div>
+      <div class="space-y-2 lg:col-span-2">
+        <div class="rounded-2xl border border-f1border bg-f1card p-4 text-base leading-relaxed text-zinc-300 sm:p-5">
+          <strong class="text-white">การเข้าพิท (Pit Stop)</strong> คือการขับเข้าช่องจอดของทีมเพื่อเปลี่ยนยางทั้ง 4 ล้อ ทีมงานทำเสร็จในเวลาราว 2–3 วินาที
+        </div>
+        <ReadMore title="กติกาการใช้ยางในวันแข่ง">
+          ถ้าสนามแห้ง ในการแข่งหลักทุกคันต้องใช้ยางแห้งอย่างน้อย 2 แบบที่ต่างกัน จึงต้องเข้าพิทอย่างน้อย 1 ครั้ง ถ้าใช้ยางเปียกในการแข่ง ไม่ต้องทำตามกติกาใช้ยางแห้ง 2 แบบ
+        </ReadMore>
+        <ReadMore title="อันเดอร์คัต (Undercut) คืออะไร"><Undercut /></ReadMore>
+      </div>
+    </div>
+    <ReadMoreLink href="/tyres/">ยางทุกแบบและการเข้าพิท</ReadMoreLink>
+  </Section>
+
+  <Section id="flags">
+    <SectionHeading id="h-flags" number={5} level="basic">{s.flags.title}</SectionHeading>
+    <SummaryBox>ธงคือสัญญาณที่บอกนักแข่งว่าเกิดอะไรขึ้นในสนาม จำ 3 อย่างนี้ก่อนพอ: ธงเหลืองคือมีอันตรายให้ชะลอและห้ามแซง ธงแดงคือหยุดแข่ง ธงตาหมากรุกคือจบการแข่ง</SummaryBox>
+    <FlagList featured={true} />
+    <div class="mt-6 max-w-3xl">
+      <ReadMore title="ธงอื่นๆ และ Virtual Safety Car">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>ธงเหลืองโบก 1 ผืน: ชะลอ ห้ามแซง / โบก 2 ผืน: ชะลอมากและเตรียมหยุดได้ทุกเมื่อ</li>
+          <li>เซฟตี้คาร์เสมือน (<span lang="en">Virtual Safety Car</span> หรือ VSC): ไม่มีรถออกมานำ แต่ทุกคันต้องวิ่งช้าลงตามเวลาที่กำหนด และห้ามแซง</li>
+          <li>ธงดำ: ถูกตัดสิทธิ์ ต้องเข้าพิททันที</li>
+          <li>ธงลายแดงเหลือง: พื้นสนามลื่น เช่น มีน้ำมันหรือเศษวัสดุ</li>
+        </ul>
+      </ReadMore>
+    </div>
+    <ReadMoreLink href="/flags/">ดูความหมายของธงทุกสี</ReadMoreLink>
+  </Section>
+
+  <Section id="watch">
+    <SectionHeading id="h-watch" number={6} level="basic">{s.watch.title}</SectionHeading>
+    <SummaryBox>ช่วงที่ห้ามพลาดคือออกสตาร์ท ช่วงเข้าพิท และ 10 รอบสุดท้าย</SummaryBox>
+    <Watch />
+  </Section>
+
+  <Section id="car">
+    <SectionHeading id="h-car" number={7} level="basic">{s.car.title}</SectionHeading>
+    <SummaryBox>รถ F1 ใช้ลมกดตัวรถให้ติดถนน ยิ่งเร็วยิ่งเกาะ จึงเข้าโค้งได้เร็วมาก แตะแต่ละจุดบนรถเพื่อดูว่าชิ้นส่วนนั้นทำหน้าที่อะไร</SummaryBox>
+    <CarExplorer />
+    <div class="mt-6 max-w-3xl">
+      <ReadMore title="ตัวเลขน่าทึ่ง">
+        <ul class="list-disc space-y-1 pl-5">
+          <li><strong class="text-white">ไม่ถึง 3 วินาที</strong> เวลาเปลี่ยนยางครบ 4 ล้อในพิทสต็อปที่ดี</li>
+          <li><strong class="text-white">300 กม.+ /ชม.</strong> ความเร็วปลายทางตรงในหลายสนาม</li>
+        </ul>
+      </ReadMore>
+    </div>
+    <ReadMoreLink href="/rules-2026/#car">อ่านเพิ่มเรื่องรถปี 2026</ReadMoreLink>
+  </Section>
+
+  <Section id="overtaking">
+    <SectionHeading id="h-overtaking" number={8} level="advanced">{s.overtaking.title}</SectionHeading>
+    <p class="mb-3 text-sm text-zinc-400">ข้ามได้ถ้าเพิ่งเริ่มดู</p>
+    <SummaryBox>ปี 2026 เลิกใช้ปีกช่วยแซงแบบเดิม (DRS) แล้ว เปลี่ยนเป็นปีกที่ปรับได้ทุกคันบนทางตรง และปุ่มเร่งพลังไฟฟ้าพิเศษให้รถที่ตามหลังคันหน้าไม่เกิน 1 วินาที</SummaryBox>
+    <Overtake2026 variant="summary" />
+    <div class="mt-6 max-w-3xl">
+      <ReadMore title="ตัวเลขทางเทคนิค"><OvertakeTech /></ReadMore>
+    </div>
+    <ReadMoreLink href="/rules-2026/">ดูภาพจำลองลมและโหมดรถ</ReadMoreLink>
+  </Section>
+
+  <Section id="faq">
+    <SectionHeading id="h-faq" number={9} level="basic">{s.faq.title}</SectionHeading>
+    <Faq />
+  </Section>
+
+  <Section id="glossary">
+    <SectionHeading id="h-glossary" number={10} level="basic">{s.glossary.title}</SectionHeading>
+    <GlossaryList featuredOnly />
+    <a href={`${base}glossary/`} class="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-f1red px-6 text-base font-semibold text-white hover:bg-red-700 sm:w-auto">ดูศัพท์ทั้งหมด {glossary.length} คำ →</a>
+  </Section>
+
+  <Donate />
+  <TeamModal3D />
+</Base>

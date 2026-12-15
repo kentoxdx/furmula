@@ -1,0 +1,22 @@
+---
+// Overtaking in 2026. variant="summary" on the home page, "full" on /rules-2026/.
+// Numbers follow docs/redesign/factcheck.md (items 1, 2 and 5); unverified ones are left out.
+interface Props {
+  variant?: 'summary' | 'full';
+}
+const { variant = 'summary' } = Astro.props;
+---
+<div class="max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300">
+  {variant === 'full' && <p>ตั้งแต่ปี 2026 F1 เลิกใช้ระบบเปิดปีกหลังช่วยแซงแบบเดิม (<span lang="en">DRS</span>) และใช้ 2 อย่างนี้แทน</p>}
+  <ol class="grid gap-3 lg:grid-cols-2">
+    <li class="rounded-xl border border-f1border bg-f1card p-4 sm:p-5">
+      <h3 class="mb-1 text-lg font-bold text-amber-300">1. ปีกปรับได้ (<span lang="en">Active Aero</span>)</h3>
+      <p class="text-sm leading-relaxed text-zinc-300 sm:text-base">ปีกหน้าและปีกหลังปรับมุมได้ บนทางตรงที่กำหนดไว้ รถ<strong class="text-white">ทุกคัน</strong>ลดมุมปีกเพื่อให้ลมต้านน้อยลงและวิ่งเร็วขึ้น พอถึงโค้งก็ปรับกลับเพื่อให้เกาะถนน ต่างจาก DRS เดิมที่ใช้ได้เฉพาะคันที่ตามหลังคันหน้า</p>
+    </li>
+    <li class="rounded-xl border border-f1border bg-f1card p-4 sm:p-5">
+      <h3 class="mb-1 text-lg font-bold text-red-300">2. โหมดแซง (<span lang="en">Overtake Mode</span>)</h3>
+      <p class="text-sm leading-relaxed text-zinc-300 sm:text-base">ระบบช่วยแซงแบบใหม่ ถ้าตามหลังคันหน้าไม่เกิน 1 วินาที จะได้พลังงานไฟฟ้าเพิ่ม ใช้เร่งแซงบนทางตรงได้</p>
+    </li>
+  </ol>
+  <p><strong class="text-white">เวลาดูทีวี</strong> ถ้ามีรถ 2 คันวิ่งห่างกันไม่ถึง 1 วินาที ให้จับตาที่ทางตรงถัดไป มีลุ้นแซง</p>
+</div>

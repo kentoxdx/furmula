@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import tyres from '../data/tyres.json';
+
+// Tyre photos live in src/assets so astro:assets can serve small WebP files.
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/tires/*.png', { eager: true });
+const imageFor = (file: string) => images[`../assets/tires/${file}`].default;
+---
+<div data-tyre-selector class="rounded-2xl border border-f1border bg-f1card p-4 sm:p-6">
+  <div role="group" aria-label="เลือกยาง" class="mb-5 flex justify-between gap-2 sm:justify-start">
+    {tyres.map((tyre, index) => (
+      <button
+        type="button"
+        data-tyre={tyre.key}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        aria-label={`${tyre.name} ${tyre.thai} สี${tyre.colorThai}`}
+        class="flex size-12 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-transparent bg-zinc-800 text-sm font-bold text-zinc-200 hover:bg-zinc-700 aria-pressed:border-white aria-pressed:bg-zinc-700 aria-pressed:text-white sm:h-11 sm:w-auto sm:px-4"
+      >
+        <span class={`flex size-7 items-center justify-center rounded-full text-sm font-bold sm:size-3 ${tyre.chipClass}`} aria-hidden="true"><span class="sm:hidden">{tyre.short}</span></span>
+        <span class="hidden sm:inline" aria-hidden="true">{tyre.name}</span>
+      </button>
+    ))}
+  </div>
+
+  {tyres.map((tyre, index) => (
+    <div data-tyre-panel={tyre.key} id={tyre.key} hidden={index !== 0} class="grid grid-cols-[6rem_1fr] items-center gap-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+      <Image src={imageFor(tyre.image)} alt={`ยาง ${tyre.name} (${tyre.thai}) แถบสี${tyre.colorThai}ที่แก้มยาง`} width={176} height={176} loading="lazy" class="size-24 object-contain sm:size-44" />
+      <div class="min-w-0 space-y-3">
+        <h3 class={`text-lg font-bold sm:text-xl ${tyre.textColorClass}`}>{tyre.name} · {tyre.thai} <span class="text-base font-normal text-zinc-300">(สี{tyre.colorThai})</span></h3>
+        <div>
+          <div class="mb-1 flex justify-between gap-2 text-sm text-zinc-300"><span>เกาะถนน</span><span class="text-right font-semibold text-white">{tyre.gripText}</span></div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800"><div class={`h-full rounded-full ${tyre.barColorClass} ${tyre.gripWidthClass}`}></div></div>
+        </div>
+        <div>
+          <div class="mb-1 flex justify-between gap-2 text-sm text-zinc-300"><span>ความทน</span><span class="text-right font-semibold text-white">{tyre.durText}</span></div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800"><div class={`h-full rounded-full ${tyre.barColorClass} ${tyre.durWidthClass}`}></div></div>
+        </div>
+      </div>
+      <p class="col-span-2 text-base leading-relaxed text-zinc-200">{tyre.desc}</p>
+    </div>
+  ))}
+  <p class="mt-3 text-sm text-zinc-400">คะแนนเปรียบเทียบโดยประมาณ</p>
+</div>
+
+<script>
+  // switchTyre(): same idea as before, but buttons keep one style set driven by aria-pressed,
+  // so the look is identical before and after the first click.
+  document.querySelectorAll<HTMLElement>('[data-tyre-selector]').forEach((root) => {
+    const switchTyre = (type: string) => {
+      root.querySelectorAll<HTMLElement>('[data-tyre]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.tyre === type)));
+      root.querySelectorAll<HTMLElement>('[data-tyre-panel]').forEach((panel) => { panel.hidden = panel.dataset.tyrePanel !== type; });
+    };
+    root.querySelectorAll<HTMLElement>('[data-tyre]').forEach((btn) => btn.addEventListener('click', () => switchTyre(btn.dataset.tyre!)));
+  });
+</script>

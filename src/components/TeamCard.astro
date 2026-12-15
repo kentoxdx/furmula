@@ -1,0 +1,55 @@
+---
+import Icon from './ui/Icon.astro';
+
+interface Driver { name: string; no: string; wiki: string; flag: string; country: string }
+interface Props {
+  team: {
+    key: string; title: string; pu: string; highlight: string; note?: string;
+    colorClass: string; drivers: Driver[];
+  };
+  variant?: 'compact' | 'full';
+}
+const { team, variant = 'compact' } = Astro.props;
+const full = variant === 'full';
+const base = import.meta.env.BASE_URL;
+// Text the search box matches against (team, engine and both drivers).
+const search = [team.title, team.pu, ...team.drivers.map((d) => d.name)].join(' ').toLowerCase();
+// On the home page the extra details only appear on desktop (ia.md 2.5); on /teams/ always.
+const desk = full ? '' : 'hidden lg:inline';
+---
+<article data-team-card={team.key} data-search={search} class="relative flex overflow-hidden rounded-2xl border border-f1border bg-f1card">
+  <span class={`w-1.5 shrink-0 ${team.colorClass}`} aria-hidden="true"></span>
+  <div class:list={['flex min-w-0 flex-1 flex-col', full ? 'p-4 sm:p-5' : 'py-2.5 pl-3 pr-16 sm:p-5 lg:pr-5']}>
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h3 class:list={['font-bold text-white sm:text-xl', full ? 'text-lg' : 'text-base']}>{team.title}</h3>
+        <p class:list={['text-sm text-zinc-400', !full && 'hidden lg:block']}>เครื่องยนต์ {team.pu}</p>
+      </div>
+      {!full && (
+        <button type="button" data-open-team={team.key} aria-label={`ดูรถ 3D ของทีม ${team.title}`} class="absolute right-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-f1red hover:border-f1red lg:hidden">
+          <Icon name="cube" class="size-6" />
+        </button>
+      )}
+    </div>
+
+    <ul class:list={['text-sm text-zinc-200', full && 'mt-2', full ? 'grid gap-2' : 'flex flex-wrap gap-x-2 lg:mt-2 lg:grid lg:gap-2']}>
+      {team.drivers.map((driver, index) => (
+        <li class:list={['flex items-center gap-2', full ? 'rounded-lg bg-zinc-900/80 p-2' : 'lg:rounded-lg lg:bg-zinc-900/80 lg:p-2']}>
+          {!full && index > 0 && <span class="text-zinc-500 lg:hidden" aria-hidden="true">·</span>}
+          <img src={`${base}img/flags/${driver.flag}.png`} alt={`ธงชาติ${driver.country}`} width="20" height="15" loading="lazy" decoding="async" class:list={['h-auto w-5 shrink-0', desk && 'hidden lg:inline']} />
+          {full
+            ? <a href={driver.wiki} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-white">{driver.name}<Icon name="external" class="size-3.5 text-zinc-400" /><span class="sr-only">(Wikipedia เปิดในแท็บใหม่)</span></a>
+            : <span>{driver.name}</span>}
+          <span class:list={['ml-auto rounded bg-zinc-800 px-2 py-0.5 text-sm tabular-nums text-zinc-300', desk]}>{driver.no}</span>
+        </li>
+      ))}
+    </ul>
+
+    <p class:list={['mt-1 text-sm leading-relaxed text-zinc-300', !full && 'line-clamp-1 lg:line-clamp-none']}><span class="sr-only">เด่นเรื่อง: </span>{team.highlight}</p>
+    {team.note && <p class:list={['mt-1 text-sm leading-relaxed text-amber-300', !full && 'hidden lg:block']}>หมายเหตุ: {team.note}</p>}
+
+    <button type="button" data-open-team={team.key} class:list={['mt-auto min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 text-sm font-semibold text-white hover:border-f1red hover:bg-f1red', full ? 'flex' : 'hidden lg:flex']}>
+      <Icon name="cube" class="size-5" /> ดูรถ 3D ของทีม
+    </button>
+  </div>
+</article>

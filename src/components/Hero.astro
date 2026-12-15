@@ -1,0 +1,17 @@
+---
+import Icon from './ui/Icon.astro';
+import pages from '../data/pages.json';
+const home = pages.find((p) => p.id === 'home')!;
+---
+<section aria-labelledby="h-hero" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-f1red/20 via-transparent to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-3xl px-4 py-8 text-left sm:px-6 sm:py-16 sm:text-center lg:py-20">
+    <p class="mb-3 inline-block rounded-full border border-f1red/40 bg-f1red/15 px-3 py-1 text-sm font-semibold text-red-200">คู่มือ F1 ภาษาไทยสำหรับคนที่ไม่เคยดูมาก่อน (อัปเดตกติกาปี 2026)</p>
+    <h1 id="h-hero" class="mb-4 text-3xl font-bold leading-tight text-white sm:text-5xl">{home.h1}</h1>
+    <p class="mb-6 text-base leading-relaxed text-zinc-300 sm:text-lg">ไม่ต้องรู้เรื่องรถก็ดูสนุกได้ เราจะเล่าแค่ 3 เรื่องที่ต้องรู้ คือ แข่งยังไง ชนะยังไง และดูตรงไหนให้มันส์ ที่เหลือค่อยอ่านเพิ่มทีหลังก็ได้</p>
+    <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
+      <a href="#quick" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-f1red px-6 text-base font-semibold text-white hover:bg-red-700">เริ่มจาก F1 ใน 1 นาที <Icon name="arrow-right" class="size-5 rotate-90" /></a>
+      <a href="#watch" class="inline-flex h-12 items-center justify-center rounded-xl border border-f1border bg-f1card px-6 text-base font-semibold text-white hover:border-f1red">ดูทีวีให้รู้เรื่อง</a>
+    </div>
+  </div>
+</section>

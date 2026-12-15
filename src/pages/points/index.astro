@@ -1,0 +1,61 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ReadMore from '../../components/ui/ReadMore.astro';
+import PointsTable from '../../components/PointsTable.astro';
+import Weekend from '../../components/Weekend.astro';
+import weekend from '../../data/weekend.json';
+---
+<SubPage pageId="points">
+  <Fragment slot="summary">ทุกสนาม 10 อันดับแรกได้คะแนน ที่ 1 ได้ 25 คะแนน แล้วรวมคะแนนทุกสนามทั้งปี ใครได้มากสุดคือแชมป์</Fragment>
+
+  <Section id="points-table">
+    <SectionHeading id="h-points-table">นับคะแนนยังไง ใครเป็นแชมป์</SectionHeading>
+    <ul class="mb-6 max-w-2xl list-disc space-y-1 pl-5 text-base leading-relaxed text-zinc-300">
+      <li>การแข่งหลักวันอาทิตย์ให้คะแนน 10 อันดับแรก</li>
+      <li>การแข่ง Sprint ให้คะแนน 8 อันดับแรก และได้น้อยกว่า</li>
+      <li>คะแนนของนักแข่งไปรวมเป็นคะแนนทีมด้วย ทีมที่นักแข่งทั้ง 2 คนเก็บคะแนนได้สม่ำเสมอจึงได้เปรียบ</li>
+      <li>ถ้าจบนอก 10 อันดับ หรือออกจากการแข่งกลางทาง (<span lang="en">DNF</span>) จะไม่ได้คะแนนเลย นักแข่งที่จบที่ 2 ทุกสนามจึงอาจได้แชมป์ก่อนคนที่ชนะบ้าง พังบ้าง</li>
+    </ul>
+    <div class="max-w-3xl space-y-6">
+      <PointsTable kind="race" caption="คะแนนการแข่งหลัก (วันอาทิตย์)" />
+      <PointsTable kind="sprint" caption="คะแนน Sprint" />
+    </div>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300"><strong class="text-white">ตัวอย่างง่ายๆ:</strong> ชนะ 1 สนาม = 25 คะแนน แต่จบที่ 2 สองสนาม = 36 คะแนน ความสม่ำเสมอจึงสำคัญพอๆ กับความเร็ว</p>
+    <div class="mt-6 max-w-3xl space-y-2">
+      <ReadMore title="อ่านเพิ่ม: Fastest Lap และการแข่งที่ไม่ครบระยะ">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>คะแนนพิเศษสำหรับคนทำรอบเร็วที่สุด (<span lang="en">Fastest Lap</span>) ถูกยกเลิกตั้งแต่ปี 2025</li>
+          <li>ถ้าการแข่งถูกหยุดกลางคันและแข่งไม่ครบระยะ จะได้คะแนนลดลงตามระยะทางที่วิ่งไป
+            <ul class="mt-1 list-[circle] space-y-1 pl-5">
+              <li>ต้องวิ่งครบ 2 รอบโดยไม่อยู่หลัง Safety Car หรือ VSC ก่อนถึงจะมีคะแนน</li>
+              <li>2 รอบถึง 25% ของระยะ: 6-4-3-2-1 (5 อันดับ)</li>
+              <li>25–50%: 13-10-8-6-5-4-3-2-1 (9 อันดับ)</li>
+              <li>50–75%: 19-14-12-9-8-6-5-3-2-1 (10 อันดับ)</li>
+              <li>เกิน 75%: คะแนนเต็ม</li>
+              <li>Sprint ต้องวิ่งเกิน 50% ถึงได้คะแนน</li>
+            </ul>
+          </li>
+        </ul>
+      </ReadMore>
+    </div>
+  </Section>
+
+  <Section id="weekend">
+    <SectionHeading id="h-weekend">1 สุดสัปดาห์แข่งมีอะไรบ้าง</SectionHeading>
+    <p class="mb-6 max-w-2xl text-base leading-relaxed text-zinc-300">ทุกสนามแข่ง 3 วัน (ศุกร์ เสาร์ อาทิตย์) วันศุกร์ซ้อม วันเสาร์จับเวลาหาตำแหน่งออกสตาร์ท และวันอาทิตย์คือแข่งจริง ถ้าดูได้วันเดียว ให้ดูวันอาทิตย์</p>
+    <Weekend variant="full" />
+    <div class="mt-6 max-w-3xl space-y-2">
+      <ReadMore title="สนามที่มี Sprint ในปี 2026">
+        <ul class="list-disc space-y-1 pl-5">{weekend.sprintVenues2026.map((v) => <li>{v}</li>)}</ul>
+      </ReadMore>
+      <ReadMore title="Q1 Q2 Q3 คัดคนออกยังไง">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>รอบคัดเลือกปี 2026 มีรถ 22 คัน Q1 ตัดออก 6 คัน, Q2 ตัดออกอีก 6 คัน และเหลือ 10 คันใน Q3</li>
+          <li>การแข่งหลักมีเวลาจำกัดสูงสุด 2 ชั่วโมง (ไม่นับช่วงธงแดง)</li>
+        </ul>
+      </ReadMore>
+    </div>
+  </Section>
+</SubPage>

@@ -1,0 +1,25 @@
+---
+import Icon from './ui/Icon.astro';
+---
+<a
+  href="#top"
+  data-back-to-top
+  aria-label="กลับขึ้นด้านบน"
+  class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full bg-f1red text-white shadow-lg shadow-black/50 hover:bg-red-700 data-[hidden=true]:pointer-events-none data-[hidden=true]:opacity-0 motion-safe:transition-opacity"
+>
+  <Icon name="arrow-up" class="size-6" />
+</a>
+
+<script>
+  // Visible without JS; JS hides it while the first screen is still in view (ia.md 4.3).
+  const button = document.querySelector<HTMLElement>('[data-back-to-top]');
+  const sentinel = document.querySelector('[data-top-sentinel]');
+  if (button && sentinel && 'IntersectionObserver' in window) {
+    const hide = (hidden: boolean) => {
+      button.dataset.hidden = String(hidden);
+      if (hidden) button.setAttribute('tabindex', '-1');
+      else button.removeAttribute('tabindex');
+    };
+    new IntersectionObserver(([entry]) => hide(entry.isIntersecting)).observe(sentinel);
+  }
+</script>

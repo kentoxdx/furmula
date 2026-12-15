@@ -1,0 +1,46 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ReadMore from '../../components/ui/ReadMore.astro';
+import TyreSelector from '../../components/TyreSelector.astro';
+import Undercut from '../../components/Undercut.astro';
+---
+<SubPage pageId="tyres">
+  <Fragment slot="summary">ยางนิ่มเร็วแต่สึกไว ยางแข็งช้ากว่าแต่ทน ทุกคันจึงต้องเข้าพิทเปลี่ยนยางกลางการแข่ง และการเลือกว่าจะเปลี่ยนตอนไหนคือเกมวางแผนที่ทำให้ F1 สนุก</Fragment>
+
+  <Section id="tyres">
+    <SectionHeading id="h-tyres">ยาง 5 แบบ</SectionHeading>
+    <div class="mb-6 max-w-2xl space-y-2 text-base leading-relaxed text-zinc-300">
+      <p>ยาง F1 มี 5 แบบ แยกด้วยสีที่แก้มยาง ดูจากทีวีก็รู้ว่าใครใช้ยางอะไร</p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>ยางสำหรับสนามแห้งมี 3 แบบ คือ นิ่ม (<span lang="en">Soft</span>) สีแดง, กลาง (<span lang="en">Medium</span>) สีเหลือง และแข็ง (<span lang="en">Hard</span>) สีขาว</li>
+        <li>ยางสำหรับสนามเปียกมี 2 แบบ คือ ยางกึ่งเปียก (<span lang="en">Intermediate</span>) สีเขียว และยางฝนหนัก (<span lang="en">Wet</span>) สีน้ำเงิน</li>
+      </ul>
+    </div>
+    <div class="max-w-4xl"><TyreSelector /></div>
+  </Section>
+
+  <Section id="pit-stop">
+    <SectionHeading id="h-pit-stop">การเข้าพิท (Pit Stop)</SectionHeading>
+    <div class="max-w-2xl space-y-3 text-base leading-relaxed text-zinc-300">
+      <p><strong class="text-white">กติกาสำคัญ:</strong> ถ้าสนามแห้ง ในการแข่งหลักทุกคันต้องใช้ยางแห้งอย่างน้อย 2 แบบที่ต่างกัน จึงต้องเข้าพิทอย่างน้อย 1 ครั้ง</p>
+      <p><strong class="text-white">การเข้าพิท (Pit Stop)</strong> คือการขับเข้าช่องจอดของทีมเพื่อเปลี่ยนยางทั้ง 4 ล้อ ทีมงานทำเสร็จในเวลาราว 2–3 วินาที</p>
+    </div>
+    <div class="mt-6 max-w-3xl space-y-2">
+      <ReadMore title="อ่านเพิ่ม: เนื้อยาง ยางฝน และพิทสต็อปที่เร็วที่สุด">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>ยางแห้งมีเนื้อยางหลายระดับ ปี 2026 มี 5 ระดับ ตั้งแต่ C1 (แข็งที่สุด) ถึง C5 (นิ่มที่สุด) ผู้ผลิตยาง Pirelli จะเลือกมา 3 ระดับต่อสนาม แล้วเรียกว่า Hard, Medium, Soft ตามลำดับ ยาง Soft ของสนามหนึ่งจึงอาจเป็นเนื้อยางคนละระดับกับ Soft ของอีกสนาม</li>
+          <li>ยางฝนหนักรีดน้ำได้ราว 85 ลิตรต่อวินาทีต่อเส้น ที่ความเร็ว 300 กม./ชม.</li>
+          <li>ถ้าใช้ยางเปียกในการแข่ง ไม่ต้องทำตามกติกาใช้ยางแห้ง 2 แบบ</li>
+          <li>พิทสต็อปที่เร็วที่สุดเคยทำได้ต่ำกว่า 2 วินาที</li>
+        </ul>
+      </ReadMore>
+    </div>
+  </Section>
+
+  <Section id="undercut">
+    <SectionHeading id="h-undercut">อันเดอร์คัต (Undercut) คืออะไร</SectionHeading>
+    <div class="max-w-2xl text-base leading-relaxed text-zinc-300"><Undercut /></div>
+  </Section>
+</SubPage>

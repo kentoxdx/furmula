@@ -1,0 +1,69 @@
+---
+// Layout for the topic pages: breadcrumb, H1, summary, Article + BreadcrumbList JSON-LD, prev/next.
+import Base from './Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SummaryBox from '../components/ui/SummaryBox.astro';
+import PrevNext from '../components/PrevNext.astro';
+import pages from '../data/pages.json';
+
+interface Props {
+  pageId: string;
+  extraJsonLd?: object[];
+  /** false for /glossary/, which uses DefinedTermSet instead of Article (seo-security.md 1.2). */
+  article?: boolean;
+}
+const { pageId, extraJsonLd = [], article = true } = Astro.props;
+const page = pages.find((p) => p.id === pageId)!;
+const home = pages.find((p) => p.id === 'home')!;
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const crumbs = [
+  { name: home.crumb, path: home.path },
+  { name: page.crumb, path: page.path },
+];
+const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.h1,
+    description: page.description,
+    inLanguage: 'th',
+    image: [abs('/og/default.png')],
+    datePublished: page.published,
+    dateModified: page.modified,
+    author: { '@type': 'Organization', name: "F1 Beginner's Guide", url: abs('/') },
+    publisher: { '@type': 'Organization', name: "F1 Beginner's Guide", url: abs('/') },
+    mainEntityOfPage: abs(page.path),
+    isPartOf: { '@id': `${abs('/')}#website` },
+};
+const jsonLd = [
+  ...(article ? [articleLd] : []),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: abs(crumb.path),
+    })),
+  },
+  ...extraJsonLd,
+];
+---
+<Base
+  title={page.title}
+  description={page.description}
+  type="article"
+  publishedTime={page.published}
+  modifiedTime={page.modified}
+  jsonLd={jsonLd}
+>
+  <slot name="chips" slot="chips" />
+  <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
+    <Breadcrumb items={crumbs} />
+    <h1 class="mb-4 text-3xl font-bold leading-tight text-white sm:text-5xl">{page.h1}</h1>
+    <SummaryBox><slot name="summary" /></SummaryBox>
+  </div>
+  <slot />
+  <PrevNext current={pageId} />
+</Base>

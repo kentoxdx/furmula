@@ -1,0 +1,24 @@
+---
+import glossary from '../data/glossary.json';
+
+interface Props {
+  featuredOnly?: boolean;
+}
+const { featuredOnly = false } = Astro.props;
+const terms = featuredOnly ? glossary.filter((t) => t.featured) : glossary;
+const base = import.meta.env.BASE_URL;
+const href = (path: string) => `${base}${path.replace(/^\//, '')}`;
+---
+<dl data-glossary-list class="grid gap-2 sm:gap-3 lg:grid-cols-2">
+  {terms.map((term) => (
+    <div data-term data-search={`${term.term} ${term.thai} ${term.definition}`.toLowerCase()} class="rounded-xl border border-f1border bg-f1card p-3 sm:p-4">
+      <dt id={featuredOnly ? undefined : `term-${term.slug}`} class="scroll-mt-32 text-base font-bold text-white"><span lang="en">{term.term}</span> <span class="font-normal text-zinc-300">· {term.thai}</span></dt>
+      <dd class="mt-1 text-sm leading-relaxed text-zinc-300">
+        {term.definition}
+        {!featuredOnly && term.seeAlso && (
+          <a href={href(term.seeAlso)} class="ml-1 inline-flex min-h-11 items-center text-zinc-200 underline underline-offset-4 hover:text-white">อ่านเพิ่ม</a>
+        )}
+      </dd>
+    </div>
+  ))}
+</dl>

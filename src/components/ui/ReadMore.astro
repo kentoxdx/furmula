@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  open?: boolean;
+}
+const { title, open = false } = Astro.props;
+---
+<details class="group rounded-xl border border-f1border bg-f1card" open={open}>
+  <summary class="flex min-h-12 list-none items-center justify-between gap-3 px-4 py-3 text-base font-semibold text-white">
+    <span>{title}</span>
+    <Icon name="chevron-down" class="size-5 shrink-0 text-zinc-400 group-open:rotate-180 motion-safe:transition-transform" />
+  </summary>
+  <div class="max-w-2xl px-4 pb-4 text-base leading-relaxed text-zinc-300">
+    <slot />
+  </div>
+</details>

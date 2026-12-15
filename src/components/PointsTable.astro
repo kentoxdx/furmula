@@ -1,0 +1,22 @@
+---
+import points from '../data/points.json';
+
+interface Props {
+  kind?: 'race' | 'sprint';
+  caption: string;
+}
+const { kind = 'race', caption } = Astro.props;
+const values = points[kind];
+---
+<figure>
+  <figcaption class="mb-2 text-base font-semibold text-white">{caption}</figcaption>
+  <ol class="grid grid-cols-5 gap-2 lg:grid-cols-10">
+    {values.map((value, index) => (
+      <li class:list={['rounded-xl border p-2 text-center', index === 0 ? 'border-f1red bg-f1red/15' : 'border-f1border bg-f1card']}>
+        <span class="block text-sm text-zinc-400">ที่ {index + 1}</span>
+        <span class="block text-lg font-bold tabular-nums text-white">{value}</span>
+        <span class="sr-only">คะแนน</span>
+      </li>
+    ))}
+  </ol>
+</figure>

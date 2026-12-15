@@ -1,0 +1,12 @@
+[
+  { "id": "quick", "number": 1, "title": "F1 ใน 1 นาที", "chip": "F1 คืออะไร", "level": "basic" },
+  { "id": "weekend", "number": 2, "title": "สุดสัปดาห์แข่งและการนับคะแนน", "chip": "สุดสัปดาห์แข่ง", "level": "basic", "page": "/points/" },
+  { "id": "teams", "number": 3, "title": "11 ทีมและนักแข่งปี 2026", "chip": "ทีม & นักแข่ง", "level": "basic", "page": "/teams/" },
+  { "id": "tyres", "number": 4, "title": "ยางและการเข้าพิท (Pit Stop)", "chip": "ยาง & พิทสต็อป", "level": "basic", "page": "/tyres/" },
+  { "id": "flags", "number": 5, "title": "ธงแต่ละสีหมายถึงอะไร", "chip": "ธง", "level": "basic", "page": "/flags/" },
+  { "id": "watch", "number": 6, "title": "ดูทีวีให้รู้เรื่อง", "chip": "ดูทีวียังไง", "level": "basic" },
+  { "id": "car", "number": 7, "title": "รถ F1 มีอะไรบ้าง", "chip": "รถ F1", "level": "basic", "page": "/rules-2026/#car" },
+  { "id": "overtaking", "number": 8, "title": "การแซงแบบใหม่ปี 2026", "chip": "แซงปี 2026", "level": "advanced", "page": "/rules-2026/" },
+  { "id": "faq", "number": 9, "title": "คำถามที่มือใหม่ถามบ่อย", "chip": "คำถามที่พบบ่อย", "level": "basic" },
+  { "id": "glossary", "number": 10, "title": "ศัพท์ F1 ที่ควรรู้", "chip": "ศัพท์ F1", "level": "basic", "page": "/glossary/" }
+]

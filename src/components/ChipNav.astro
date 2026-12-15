@@ -1,0 +1,71 @@
+---
+interface Item {
+  id: string;
+  chip: string;
+  level?: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+---
+<nav aria-label="หัวข้อในหน้านี้" class="sticky top-14 z-40 h-14 border-b border-f1border bg-f1dark/95 backdrop-blur lg:top-16">
+  <div class="relative mx-auto h-full max-w-6xl after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-10 after:bg-gradient-to-l after:from-f1dark lg:after:hidden">
+    <ul data-chip-rail class="no-scrollbar relative flex h-full snap-x items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:justify-center lg:px-8">
+      {items.map((item) => (
+        <li class="shrink-0 snap-start">
+          <a
+            href={`#${item.id}`}
+            data-chip={item.id}
+            class="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-f1border bg-f1card px-4 text-sm text-zinc-200 hover:border-zinc-500 aria-[current=true]:border-f1red aria-[current=true]:bg-f1red aria-[current=true]:text-white"
+          >
+            {item.level === 'advanced' && <span class="size-2 rounded-full bg-amber-400" aria-hidden="true"></span>}
+            {item.chip}
+            {item.level === 'advanced' && <span class="sr-only">(ขั้นสูง)</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  // Highlight the section being read (ia.md 4.2). Links work without JS.
+  const rail = document.querySelector<HTMLElement>('[data-chip-rail]');
+  const chips = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-chip]').forEach((chip) => chips.set(chip.dataset.chip!, chip));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeId: string | null = null;
+
+  const setActive = (id: string | null) => {
+    if (id === activeId) return;
+    activeId = id;
+    chips.forEach((chip, key) => {
+      if (key === id) chip.setAttribute('aria-current', 'true');
+      else chip.removeAttribute('aria-current');
+    });
+    const chip = id ? chips.get(id) : null;
+    if (chip && rail) {
+      // Scroll only the rail (never the page) so the active chip is visible.
+      const li = chip.parentElement as HTMLElement;
+      const left = li.offsetLeft - rail.clientWidth / 2 + li.clientWidth / 2;
+      rail.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  };
+
+  if (rail && 'IntersectionObserver' in window) {
+    const sections = [...chips.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    // The IntersectionObserver only tells us *when* to re-check; the active chip is the last
+    // section whose top has passed the line under the sticky bars (128px).
+    const update = () => {
+      let current: string | null = null;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 160) current = section.id;
+      }
+      setActive(current);
+    };
+    const observer = new IntersectionObserver(update, { rootMargin: '-128px 0px -60% 0px' });
+    sections.forEach((section) => observer.observe(section));
+    update();
+  }
+</script>

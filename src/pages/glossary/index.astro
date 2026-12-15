@@ -1,0 +1,60 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import GlossaryList from '../../components/GlossaryList.astro';
+import Icon from '../../components/ui/Icon.astro';
+import glossary from '../../data/glossary.json';
+
+const abs = (path: string) => new URL(path, Astro.site).href;
+const setId = `${abs('/glossary/')}#terms`;
+const termSet = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': setId,
+  name: 'ศัพท์ F1 สำหรับมือใหม่',
+  inLanguage: 'th',
+  hasDefinedTerm: glossary.map((term) => ({
+    '@type': 'DefinedTerm',
+    name: term.term,
+    alternateName: term.thai,
+    description: term.definition,
+    url: `${abs('/glossary/')}#term-${term.slug}`,
+    inDefinedTermSet: setId,
+  })),
+};
+---
+<SubPage pageId="glossary" article={false} extraJsonLd={[termSet]}>
+  <Fragment slot="summary">ได้ยินผู้บรรยายพูดคำแปลกๆ แล้วงง ค้นหาจากตรงนี้ได้เลย คำละบรรทัด อ่านแล้วเข้าใจทันที</Fragment>
+  <Section id="terms">
+    <SectionHeading id="h-terms">ศัพท์ F1 ที่ควรรู้ ({glossary.length} คำ)</SectionHeading>
+    <label data-glossary-search-wrap hidden class="relative mb-4 block max-w-md">
+      <span class="sr-only">ค้นหาศัพท์</span>
+      <Icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-zinc-400" />
+      <input type="search" data-glossary-search placeholder="ค้นหาศัพท์ เช่น pole, undercut, DRS..." autocomplete="off" class="h-12 w-full rounded-xl border border-f1border bg-f1card pl-11 pr-4 text-base text-white focus:border-f1red focus:outline-none" />
+    </label>
+    <p data-glossary-empty hidden class="mb-4 text-base text-zinc-300" aria-live="polite"></p>
+    <GlossaryList />
+  </Section>
+</SubPage>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-glossary-search-wrap]');
+  const input = document.querySelector<HTMLInputElement>('[data-glossary-search]');
+  const empty = document.querySelector<HTMLElement>('[data-glossary-empty]');
+  const terms = [...document.querySelectorAll<HTMLElement>('[data-term]')];
+  if (wrap && input && empty) {
+    wrap.hidden = false;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      terms.forEach((term) => {
+        const match = !query || (term.dataset.search ?? '').includes(query);
+        term.hidden = !match;
+        if (match) shown++;
+      });
+      empty.hidden = shown > 0;
+      empty.textContent = shown > 0 ? '' : `ไม่พบศัพท์ที่ตรงกับ "${input.value.trim()}"`;
+    });
+  }
+</script>

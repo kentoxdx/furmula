@@ -1,0 +1,20 @@
+---
+import flags from '../data/flags.json';
+
+interface Props {
+  featured: boolean;
+}
+const { featured } = Astro.props;
+const list = flags.filter((flag) => flag.featured === featured);
+---
+<ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+  {list.map((flag) => (
+    <li id={`flag-${flag.id}`} class="flex items-start gap-3 rounded-xl border border-f1border bg-f1card p-3 sm:p-4">
+      <span class={`flex size-10 shrink-0 items-center justify-center rounded-md border border-zinc-600 text-sm font-bold text-zinc-950 lg:size-12 ${flag.swatchClass}`} aria-hidden="true">{flag.swatchText}</span>
+      <div class="min-w-0">
+        <h3 class="text-base font-bold text-white">{flag.thai} <span lang="en" class="font-normal text-zinc-400">({flag.english})</span></h3>
+        <p class="mt-1 text-sm leading-relaxed text-zinc-300">{flag.meaning}</p>
+      </div>
+    </li>
+  ))}
+</ul>

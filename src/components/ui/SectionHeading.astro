@@ -1,0 +1,19 @@
+---
+import LevelBadge from './LevelBadge.astro';
+
+interface Props {
+  id: string;
+  number?: number;
+  level?: 'basic' | 'advanced';
+  as?: 'h1' | 'h2';
+}
+const { id, number, level, as: Tag = 'h2' } = Astro.props;
+const sizeClass = Tag === 'h1' ? 'text-3xl sm:text-5xl font-bold leading-tight' : 'text-2xl sm:text-3xl font-bold leading-snug';
+---
+<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+  <span class="h-8 w-1.5 shrink-0 rounded-full bg-f1red" aria-hidden="true"></span>
+  <Tag id={id} class:list={[sizeClass, 'text-white']}>
+    {number !== undefined && <span class="text-f1red">{number} · </span>}<slot />
+  </Tag>
+  {level && <LevelBadge level={level} />}
+</div>

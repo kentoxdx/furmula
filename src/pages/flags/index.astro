@@ -1,0 +1,18 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FlagList from '../../components/FlagList.astro';
+---
+<SubPage pageId="flags">
+  <Fragment slot="summary">ธงคือสัญญาณที่บอกนักแข่งว่าเกิดอะไรขึ้นในสนาม จำ 3 อย่างนี้ก่อนพอ: ธงเหลืองคือมีอันตรายให้ชะลอและห้ามแซง ธงแดงคือหยุดแข่ง ธงตาหมากรุกคือจบการแข่ง</Fragment>
+  <Section id="flags">
+    <SectionHeading id="h-flags">ธงที่เจอบ่อย</SectionHeading>
+    <p class="mb-6 max-w-2xl text-base leading-relaxed text-zinc-300">เวลาดูทีวี ถ้าเห็นสีเหลืองขึ้นบนจอหรือได้ยินผู้บรรยายพูดถึงธง แปลว่ามีเรื่องเกิดขึ้น ลำดับการแข่งอาจพลิกได้ เพราะบางทีมจะฉวยจังหวะนี้เข้าพิท</p>
+    <FlagList featured={true} />
+  </Section>
+  <Section id="other-flags">
+    <SectionHeading id="h-other-flags">ธงอื่นๆ และ Virtual Safety Car</SectionHeading>
+    <FlagList featured={false} />
+  </Section>
+</SubPage>

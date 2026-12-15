@@ -1,0 +1,102 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from './ui/Icon.astro';
+import ReadMore from './ui/ReadMore.astro';
+import carParts from '../data/carParts.json';
+
+// Real download size of the model, measured at build time (shown under the "tap to view" button).
+let sizeMb = 0;
+try {
+  sizeMb = Math.round(statSync(join(process.cwd(), 'public/models/carv2.glb')).size / 1024 / 1024);
+} catch {}
+---
+<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-6">
+  <div class="lg:col-span-2">
+    <div id="car-3d-scene" data-car-host data-state="idle" class="car-poster relative aspect-video w-full overflow-hidden rounded-2xl border border-f1border" role="group" aria-label="โมเดลรถ F1 ปี 2026 แบบ 3 มิติ">
+      <div data-poster class="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
+        <button type="button" data-load-3d class="inline-flex h-12 items-center gap-2 rounded-xl bg-f1red px-5 text-base font-semibold text-white shadow-lg hover:bg-red-700">
+          <Icon name="cube" class="size-5" /> แตะเพื่อดู 3D
+        </button>
+        {sizeMb > 0 && <p class="text-sm text-zinc-300">ขนาดไฟล์ประมาณ {sizeMb} MB</p>}
+      </div>
+      <p data-model-status hidden class="absolute inset-x-0 bottom-3 z-20 mx-auto w-fit rounded-lg border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-sm text-zinc-200"></p>
+      <button type="button" data-reset-car-view class="absolute right-3 top-3 z-20 hidden min-h-11 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-950/80 px-3 text-sm font-semibold text-zinc-200 hover:border-f1red hover:text-white">
+        <Icon name="expand" class="size-4" /> ดูทั้งคัน
+      </button>
+      <div class="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+        {carParts.map((part) => (
+          <button type="button" tabindex="-1" hidden data-car-part={part.key} class="car-part-btn pointer-events-auto absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-f1red text-base font-bold text-white opacity-0 shadow-lg shadow-red-900/50">{part.number}</button>
+        ))}
+      </div>
+    </div>
+    <p class="mt-3 text-sm text-zinc-400">แตะหมายเลขบนรถ หรือปุ่มด้านล่าง เพื่อดูแต่ละชิ้นส่วน</p>
+    <ul class="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
+      {carParts.map((part, index) => (
+        <li class="shrink-0">
+          <button type="button" data-select-car-part={part.key} aria-pressed={index === 0 ? 'true' : 'false'} class="min-h-11 whitespace-nowrap rounded-full border border-f1border bg-f1card px-4 text-sm text-zinc-200 hover:border-zinc-500 aria-pressed:border-f1red aria-pressed:bg-f1red aria-pressed:text-white">
+            {part.number}. {part.chip}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="rounded-2xl border border-f1border bg-f1card p-4 sm:p-6" aria-live="polite">
+    {carParts.map((part, index) => (
+      <div data-part-info={part.key} hidden={index !== 0}>
+        <span class="inline-block rounded bg-f1red/20 px-2.5 py-1 text-sm font-semibold text-red-300">{part.tag}</span>
+        <h3 class="mt-3 text-lg font-bold text-white sm:text-xl">{part.title}</h3>
+        <p class="mt-2 text-base leading-relaxed text-zinc-300">{part.desc}</p>
+        {part.fact && (
+          <div class="mt-4"><ReadMore title="เกร็ดน่ารู้">{part.fact}</ReadMore></div>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { setupLazy3D } from '../scripts/threeLoader';
+
+  declare global {
+    interface Window {
+      selectCarPart?: (key: string) => void;
+      focusCarPart?: (key: string | null) => void;
+      currentSelectedCarPart?: string | null;
+    }
+  }
+
+  const host = document.querySelector<HTMLElement>('[data-car-host]');
+  if (host) {
+    const resetBtn = host.querySelector<HTMLButtonElement>('[data-reset-car-view]')!;
+    const select = (key: string | null) => {
+      window.currentSelectedCarPart = key;
+      if (key) {
+        document.querySelectorAll<HTMLElement>('[data-part-info]').forEach((panel) => { panel.hidden = panel.dataset.partInfo !== key; });
+      }
+      document.querySelectorAll<HTMLElement>('[data-select-car-part]').forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.dataset.selectCarPart === (key ?? '')));
+      });
+      window.focusCarPart?.(key);
+    };
+    window.selectCarPart = (key: string) => select(key);
+    document.querySelectorAll<HTMLElement>('[data-select-car-part]').forEach((chip) => {
+      chip.addEventListener('click', () => select(chip.dataset.selectCarPart!));
+    });
+    host.querySelectorAll<HTMLElement>('[data-car-part]').forEach((spot) => {
+      spot.addEventListener('click', () => select(spot.dataset.carPart!));
+    });
+    resetBtn.addEventListener('click', () => select(null));
+
+    setupLazy3D(host, async () => {
+      const poster = host.querySelector<HTMLElement>('[data-poster]')!;
+      const hadFocus = poster.contains(document.activeElement);
+      poster.hidden = true;
+      resetBtn.classList.replace('hidden', 'flex');
+      if (hadFocus) resetBtn.focus();
+      const { initCar3D } = await import('../scripts/car3d');
+      initCar3D(host);
+    }, { rootMargin: '200px' });
+  }
+</script>

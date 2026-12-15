@@ -1,0 +1,65 @@
+---
+import Icon from './ui/Icon.astro';
+import modes from '../data/modes2026.json';
+---
+<div data-aero-sim class="grid gap-4 rounded-2xl border border-f1border bg-f1card p-4 sm:p-6 lg:grid-cols-5 lg:gap-6">
+  <div class="lg:col-span-3">
+    <div id="aero-scene" data-aero-host data-state="idle" class="car-poster relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-800 isolate" role="img" aria-label="ภาพจำลองรถ F1 แบบ 3 มิติพร้อมเส้นทางลม">
+      <div data-poster class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-4 text-center">
+        <button type="button" data-load-3d class="inline-flex h-12 items-center gap-2 rounded-xl bg-f1red px-5 text-base font-semibold text-white shadow-lg hover:bg-red-700">
+          <Icon name="cube" class="size-5" /> แตะเพื่อดู 3D
+        </button>
+      </div>
+      <p data-model-status hidden class="absolute inset-x-0 bottom-3 z-20 mx-auto w-fit rounded-lg border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-sm text-zinc-200"></p>
+      <div data-boost-glow class="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-r from-transparent via-amber-500/10 to-f1red/20 opacity-0 motion-safe:transition-opacity motion-safe:duration-300"></div>
+    </div>
+  </div>
+  <div class="lg:col-span-2">
+    <div role="group" aria-label="เลือกโหมดรถ" class="grid grid-cols-3 gap-2">
+      {modes.map((mode, index) => (
+        <button type="button" data-aero-mode={mode.key} aria-pressed={index === 0 ? 'true' : 'false'} class="flex min-h-14 flex-col items-center justify-center rounded-xl border border-f1border bg-zinc-900 px-1 py-2 text-sm font-semibold text-zinc-200 hover:border-zinc-500 aria-pressed:border-f1red aria-pressed:bg-f1red aria-pressed:text-white">
+          {mode.buttonLabel}<span lang="en" class="text-sm font-normal opacity-90">{mode.english}</span>
+        </button>
+      ))}
+    </div>
+    <div class="mt-4" aria-live="polite">
+      {modes.map((mode, index) => (
+        <div data-mode-panel={mode.key} hidden={index !== 0} class="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+          <h3 class="text-lg font-bold text-amber-300">{mode.title}</h3>
+          <p class="mt-1 text-base leading-relaxed text-zinc-300">{mode.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { setupLazy3D } from '../scripts/threeLoader';
+
+  declare global {
+    interface Window {
+      setAeroVisualizationMode?: (mode: string) => void;
+      current2026Mode?: string;
+    }
+  }
+  const root = document.querySelector<HTMLElement>('[data-aero-sim]');
+  if (root) {
+    const glow = root.querySelector<HTMLElement>('[data-boost-glow]')!;
+    const set2026Mode = (mode: string) => {
+      root.querySelectorAll<HTMLElement>('[data-aero-mode]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.aeroMode === mode)));
+      root.querySelectorAll<HTMLElement>('[data-mode-panel]').forEach((panel) => { panel.hidden = panel.dataset.modePanel !== mode; });
+      glow.classList.toggle('opacity-0', mode !== 'overtake');
+      glow.classList.toggle('opacity-100', mode === 'overtake');
+      window.current2026Mode = mode;
+      window.setAeroVisualizationMode?.(mode);
+    };
+    root.querySelectorAll<HTMLElement>('[data-aero-mode]').forEach((btn) => btn.addEventListener('click', () => set2026Mode(btn.dataset.aeroMode!)));
+
+    const host = root.querySelector<HTMLElement>('[data-aero-host]')!;
+    setupLazy3D(host, async () => {
+      host.querySelector<HTMLElement>('[data-poster]')!.hidden = true;
+      const { initAero3D } = await import('../scripts/aero3d');
+      initAero3D(host);
+    }, { rootMargin: '0px', threshold: 0.3 });
+  }
+</script>

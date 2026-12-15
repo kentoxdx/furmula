@@ -1,0 +1,36 @@
+---
+import Icon from './ui/Icon.astro';
+---
+<!-- TEAM 3D MODEL POPUP (opened only by the "ดูรถ 3D" buttons; three.js loads on first open) -->
+<div id="team-3d-modal" hidden class="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-team-title">
+  <div class="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-f1border bg-f1card shadow-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-f1border bg-f1dark px-4 py-3 sm:px-6">
+      <div class="flex min-w-0 items-center gap-3">
+        <span id="modal-team-badge" class="size-4 shrink-0 rounded-full ring-2" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <h2 id="modal-team-title" class="truncate text-lg font-bold text-white sm:text-xl">ทีม</h2>
+          <p id="modal-team-pu" class="text-sm text-zinc-400"></p>
+        </div>
+      </div>
+      <button type="button" data-close-team-modal aria-label="ปิดหน้าต่างรถ 3D" class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-zinc-200 hover:bg-f1red hover:text-white">
+        <Icon name="close" class="size-6" />
+      </button>
+    </div>
+
+    <div id="modal-3d-viewport" class="relative min-h-[360px] flex-1 cursor-grab touch-none select-none overflow-hidden bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 active:cursor-grabbing sm:min-h-[460px]">
+      <p class="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-md border border-zinc-800 bg-black/70 px-3 py-1.5 text-sm text-zinc-200 shadow">
+        <Icon name="rotate" class="size-4 text-f1red" /> ลากเพื่อหมุนรถ · ถ่างนิ้วหรือลูกกลิ้งเพื่อซูม
+      </p>
+      <div id="modal-3d-loading" class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-zinc-950/80 text-sm text-zinc-200">
+        <Icon name="spinner" class="size-8 text-f1red motion-safe:animate-spin" />
+        <span>กำลังโหลดโมเดล 3D...</span>
+      </div>
+      <div id="modal-drivers-list" class="pointer-events-none absolute bottom-4 left-4 right-4 z-10 flex flex-wrap gap-2"></div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 border-t border-f1border bg-f1dark px-4 py-3 text-sm text-zinc-400 sm:px-6">
+      <span class="hidden items-center gap-1.5 sm:flex"><Icon name="cube" class="size-4 text-f1red" /> 2026 Season Livery 3D Model</span>
+      <button type="button" data-close-team-modal class="ml-auto min-h-11 rounded-lg bg-zinc-800 px-4 font-semibold text-white hover:bg-zinc-700">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>

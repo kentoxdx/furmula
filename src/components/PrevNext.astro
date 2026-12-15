@@ -1,0 +1,34 @@
+---
+import Icon from './ui/Icon.astro';
+import pages from '../data/pages.json';
+
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = (path: string) => `${base}${path.replace(/^\//, '')}`;
+// Learning order: points → teams → tyres → flags → rules-2026 → glossary (ia.md 6.3).
+const order = pages.filter((page) => page.id !== 'home');
+const index = order.findIndex((page) => page.id === current);
+const prev = index > 0 ? order[index - 1] : null;
+const next = index >= 0 && index < order.length - 1 ? order[index + 1] : null;
+---
+<nav aria-label="อ่านต่อ" class="mx-auto max-w-6xl border-t border-f1border px-4 py-10 sm:px-6 lg:px-8">
+  <h2 class="mb-4 text-xl font-bold text-white">อ่านต่อ</h2>
+  <div class="grid gap-3 sm:grid-cols-2">
+    {prev && (
+      <a href={href(prev.path)} class="flex min-h-16 items-center gap-3 rounded-xl border border-f1border bg-f1card p-4 hover:border-f1red motion-safe:transition-colors">
+        <Icon name="arrow-left" class="size-5 shrink-0 text-f1red" />
+        <span><span class="block text-sm text-zinc-400">ก่อนหน้า</span><span class="text-base font-semibold text-white">{prev.h1}</span></span>
+      </a>
+    )}
+    {next && (
+      <a href={href(next.path)} class="flex min-h-16 items-center justify-end gap-3 rounded-xl border border-f1border bg-f1card p-4 text-right hover:border-f1red motion-safe:transition-colors sm:col-start-2">
+        <span><span class="block text-sm text-zinc-400">ถัดไป</span><span class="text-base font-semibold text-white">{next.h1}</span></span>
+        <Icon name="arrow-right" class="size-5 shrink-0 text-f1red" />
+      </a>
+    )}
+  </div>
+  <a href={href('/')} class="mt-4 inline-flex min-h-11 items-center gap-2 text-base text-zinc-300 underline underline-offset-4 hover:text-white">กลับหน้าแรก</a>
+</nav>

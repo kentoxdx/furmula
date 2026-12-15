@@ -1,0 +1,32 @@
+---
+// "ดูทีวีให้รู้เรื่อง". The parts about the on-screen timing tower, gap colours and Thai broadcast
+// times were removed because factcheck.md could not verify them (rows 103–104).
+import ReadMore from './ui/ReadMore.astro';
+import ReadMoreLink from './ui/ReadMoreLink.astro';
+import tv from '../data/tvGuide.json';
+---
+<div class="max-w-3xl">
+  <h3 class="mb-3 text-lg font-bold text-white sm:text-xl">ช่วงไหนควรตั้งใจดู</h3>
+  <ol class="grid gap-2 lg:grid-cols-2 lg:gap-3">
+    {tv.moments.map((item, index) => (
+      <li class="flex gap-3 rounded-xl border border-f1border bg-f1card px-3 py-2.5">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-f1red text-sm font-bold text-white" aria-hidden="true">{index + 1}</span>
+        <div><p class="text-base font-semibold text-white">{item.moment}</p><p class="text-sm leading-relaxed text-zinc-300">{item.why}</p></div>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-4 text-base leading-relaxed text-zinc-300"><strong class="text-white">เคล็ดลับ:</strong> ถ้าไม่มีเวลาดูสด 2 ชั่วโมง ดูคลิปไฮไลต์หลังจบการแข่งก็พอ</p>
+</div>
+<div class="mt-6 max-w-3xl space-y-2">
+  <ReadMore title="ช่วงเข้าพิท และคำว่า Box, box">
+    <p>พอแข่งไปราว 1 ใน 3 ถึงครึ่งทาง รถจะเริ่มเข้าพิทเปลี่ยนยาง ตอนนี้ตารางอันดับจะสลับไปมาจนดูงง เพราะคันที่เพิ่งเข้าพิทจะหล่นอันดับชั่วคราว อย่าเพิ่งตกใจ ให้รอจนทุกคันเข้าพิทครบ แล้วค่อยดูว่าใครได้เปรียบ</p>
+    <p class="mt-2">ได้ยินวิทยุทีมพูดว่า <strong class="text-white">"Box, box"</strong> แปลว่าทีมเรียกนักแข่งเข้าพิทรอบนี้</p>
+  </ReadMore>
+  <ReadMore title="อ่านเพิ่ม: ภาพจากกล้องบนรถ และ Pit Window">
+    <ul class="list-disc space-y-1 pl-5">
+      <li>"ภาพจากกล้องบนรถ (<span lang="en">Onboard</span>)" ช่วยให้เห็นว่านักแข่งเห็นอะไร และมักมีวิทยุทีมขึ้นเป็นซับไตเติลด้วย</li>
+      <li>"หน้าต่างเข้าพิท (<span lang="en">Pit Window</span>)" คือช่วงรอบที่ทีมคำนวณว่าเหมาะจะเข้าพิท ผู้บรรยายมักพูดว่า "pit window เปิดแล้ว"</li>
+    </ul>
+  </ReadMore>
+</div>
+<ReadMoreLink href="/glossary/">เจอคำไม่รู้จัก? เปิดอภิธานศัพท์</ReadMoreLink>

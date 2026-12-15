@@ -1,0 +1,48 @@
+---
+// Donate. Shows the PromptPay QR from public/img/donate/promptpay-qr.png (checked at build time).
+// If the file is missing, only the support text is shown. Bank account details are never put in the page.
+// Never generate or edit the QR here: the image comes from the site owner.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Icon from './ui/Icon.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+
+const hasQr = existsSync(join(process.cwd(), 'public/img/donate/promptpay-qr.png'));
+const qrSrc = `${import.meta.env.BASE_URL}img/donate/promptpay-qr.png`;
+---
+<section id="donate" aria-labelledby="h-donate" class="scroll-mt-32 border-t border-f1border py-12 sm:py-16 lg:scroll-mt-36">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading id="h-donate">ชอบคู่มือนี้ไหม ช่วยสนับสนุนกันได้</SectionHeading>
+    {hasQr ? (
+      <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
+        <div class="max-w-2xl space-y-4 text-base leading-relaxed text-zinc-300">
+          <p>เว็บนี้ทำขึ้นเพื่อให้คนไทยดู F1 สนุกขึ้น ไม่มีโฆษณา ถ้าอยากช่วยให้มีเนื้อหาใหม่ต่อไป สแกน QR พร้อมเพย์ด้านล่างได้เลย จะเท่าไหร่ก็ขอบคุณมาก</p>
+          <p>ทุกการสนับสนุนช่วยให้เราอัปเดตกติกา ข้อมูลทีม และเนื้อหาใหม่ๆ ได้ต่อเนื่อง ไม่สนับสนุนก็อ่านได้ฟรีเหมือนเดิม แชร์เว็บนี้ให้เพื่อนที่อยากเริ่มดู F1 ก็ช่วยเราได้มากแล้ว</p>
+          <h3 class="text-lg font-bold text-white">วิธีสแกน QR พร้อมเพย์</h3>
+          <p class="font-semibold text-white">ถ้าเปิดเว็บบนคอม</p>
+          <ol class="list-decimal space-y-1 pl-5">
+            <li>เปิดแอปธนาคารในมือถือ แล้วเลือกเมนูสแกน</li>
+            <li>สแกน QR บนหน้าจอ</li>
+            <li>ตรวจชื่อผู้รับที่ขึ้นในแอปให้ถูกต้อง ใส่จำนวนเงิน แล้วกดยืนยัน</li>
+          </ol>
+          <p class="font-semibold text-white">ถ้าเปิดเว็บบนมือถือ (สแกนหน้าจอตัวเองไม่ได้)</p>
+          <ol class="list-decimal space-y-1 pl-5">
+            <li>กดค้างที่รูป QR แล้วเลือกบันทึกรูป หรือกดปุ่ม "บันทึกรูป QR"</li>
+            <li>เปิดแอปธนาคาร เลือกเมนูสแกน แล้วเลือกรูปจากคลังภาพ</li>
+            <li>ตรวจชื่อผู้รับที่ขึ้นในแอปให้ถูกต้อง ใส่จำนวนเงิน แล้วกดยืนยัน</li>
+          </ol>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="rounded-2xl bg-white p-4">
+            <img src={qrSrc} width="256" height="256" alt="QR พร้อมเพย์สำหรับสนับสนุนเว็บไซต์" loading="lazy" decoding="async" class="size-56 lg:size-64" />
+            <p class="mt-2 text-center text-sm text-zinc-900">PromptPay</p>
+          </div>
+          <p class="max-w-xs text-center text-sm text-zinc-300">ตรวจชื่อผู้รับในแอปธนาคารทุกครั้งก่อนกดยืนยัน</p>
+          <a href={qrSrc} download="promptpay-qr.png" class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-f1red px-5 text-base font-semibold text-white hover:bg-red-700"><Icon name="download" class="size-5" /> บันทึกรูป QR</a>
+        </div>
+      </div>
+    ) : (
+      <p class="max-w-2xl text-base leading-relaxed text-zinc-300">ทุกการสนับสนุนช่วยให้เราอัปเดตกติกา ข้อมูลทีม และเนื้อหาใหม่ๆ ได้ต่อเนื่อง ไม่สนับสนุนก็อ่านได้ฟรีเหมือนเดิม แชร์เว็บนี้ให้เพื่อนที่อยากเริ่มดู F1 ก็ช่วยเราได้มากแล้ว</p>
+    )}
+  </div>
+</section>

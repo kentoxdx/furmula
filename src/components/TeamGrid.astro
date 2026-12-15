@@ -1,0 +1,53 @@
+---
+import TeamCard from './TeamCard.astro';
+import Icon from './ui/Icon.astro';
+import teams from '../data/teams.json';
+
+interface Props {
+  variant?: 'compact' | 'full';
+}
+const { variant = 'compact' } = Astro.props;
+---
+<div data-team-grid>
+  <label data-team-search-wrap hidden class="relative mb-4 block max-w-md">
+    <span class="sr-only">ค้นหาทีมหรือนักแข่ง</span>
+    <Icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-zinc-400" />
+    <input type="search" data-team-search placeholder="ค้นหาทีมหรือนักแข่ง..." autocomplete="off" class="h-12 w-full rounded-xl border border-f1border bg-f1card pl-11 pr-4 text-base text-white focus:border-f1red focus:outline-none" />
+  </label>
+  <p data-team-empty hidden class="mb-4 text-base text-zinc-300" aria-live="polite"></p>
+  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+    {teams.map((team) => <TeamCard team={team} variant={variant} />)}
+  </div>
+</div>
+
+<script>
+  // Team search (no JS = every team is listed and the box stays hidden) and the 3D buttons.
+  const grid = document.querySelector<HTMLElement>('[data-team-grid]');
+  if (grid) {
+    const wrap = grid.querySelector<HTMLElement>('[data-team-search-wrap]')!;
+    const input = grid.querySelector<HTMLInputElement>('[data-team-search]')!;
+    const empty = grid.querySelector<HTMLElement>('[data-team-empty]')!;
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-team-card]')];
+    wrap.hidden = false;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        // The `hidden` attribute (display:none !important) leaves each card's own flex layout alone.
+        const match = !query || (card.dataset.search ?? '').includes(query);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      empty.hidden = shown > 0;
+      empty.textContent = shown > 0 ? '' : `ไม่พบทีมหรือนักแข่งที่ตรงกับ "${input.value.trim()}"`;
+    });
+
+    grid.querySelectorAll<HTMLButtonElement>('[data-open-team]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const modal = await import('../scripts/teamModal3d');
+        modal.initTeamModalControlsOnce();
+        modal.openTeam3D(button.dataset.openTeam!, button);
+      });
+    });
+  }
+</script>

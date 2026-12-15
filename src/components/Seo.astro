@@ -1,0 +1,68 @@
+---
+// SEO head tags (docs/redesign/seo-security.md 1.3). Every absolute URL comes from Astro.site.
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: object | object[];
+}
+const {
+  title,
+  description,
+  image = '/og/default.png',
+  imageAlt = 'คู่มือดู F1 ฉบับมือใหม่',
+  type = 'article',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image.replace(/^\//, base), Astro.site).href;
+
+// preview, development and local builds = noindex / Vercel production = indexable.
+const isProduction = process.env.VERCEL_ENV === 'production';
+const robots = noindex || !isProduction ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+// Escape "<" so the JSON can never close the <script> element.
+const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
+---
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+{!noindex && <link rel="canonical" href={canonical} />}
+<meta name="robots" content={robots} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="F1 Beginner's Guide" />
+<meta property="og:locale" content="th_TH" />
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+{type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<link rel="icon" href={`${base}favicon.ico`} sizes="48x48" />
+<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+<link rel="manifest" href={`${base}site.webmanifest`} />
+<meta name="theme-color" content="#0b0b0e" />
+
+{ld && <script type="application/ld+json" set:html={ld} />}

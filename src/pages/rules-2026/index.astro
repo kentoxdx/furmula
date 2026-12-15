@@ -1,0 +1,50 @@
+---
+import SubPage from '../../layouts/SubPage.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ReadMore from '../../components/ui/ReadMore.astro';
+import Overtake2026 from '../../components/Overtake2026.astro';
+import OvertakeTech from '../../components/OvertakeTech.astro';
+import AeroSimulator from '../../components/AeroSimulator.astro';
+import CarExplorer from '../../components/CarExplorer.astro';
+import ChipNav from '../../components/ChipNav.astro';
+
+// Chip bar for this page (ia.md 2.1); labels are the H2 titles below.
+const chips = [
+  { id: 'overtaking', chip: 'การแซงแบบใหม่ปี 2026', level: 'advanced' },
+  { id: 'modes', chip: 'โหมดการทำงานรถ F1 ปี 2026' },
+  { id: 'car', chip: 'รถ F1 มีอะไรบ้าง' },
+];
+---
+<SubPage pageId="rules-2026">
+  <ChipNav slot="chips" items={chips} />
+  <Fragment slot="summary">ปี 2026 เลิกใช้ปีกช่วยแซงแบบเดิม (DRS) แล้ว เปลี่ยนเป็นปีกที่ปรับได้ทุกคันบนทางตรง และปุ่มเร่งพลังไฟฟ้าพิเศษให้รถที่ตามหลังคันหน้าไม่เกิน 1 วินาที</Fragment>
+
+  <Section id="overtaking">
+    <SectionHeading id="h-overtaking" level="advanced">การแซงแบบใหม่ปี 2026</SectionHeading>
+    <Overtake2026 variant="full" />
+  </Section>
+
+  <Section id="modes">
+    <SectionHeading id="h-modes">โหมดการทำงานรถ F1 ปี 2026</SectionHeading>
+    <AeroSimulator />
+    <div class="mt-6 max-w-3xl">
+      <ReadMore title="ตัวเลขทางเทคนิค"><OvertakeTech /></ReadMore>
+    </div>
+  </Section>
+
+  <Section id="car">
+    <SectionHeading id="h-car">รถ F1 มีอะไรบ้าง</SectionHeading>
+    <p class="mb-6 max-w-2xl text-base leading-relaxed text-zinc-300">ปีกเครื่องบินใช้ลมยกตัวขึ้น รถ F1 ทำกลับกัน คือใช้ลมกดตัวรถลงกับถนน แรงนี้เรียกว่า "แรงกด (<span lang="en">Downforce</span>)" ยิ่งมีแรงกดมาก รถยิ่งเกาะถนนและเลี้ยวได้เร็ว</p>
+    <CarExplorer />
+    <div class="mt-6 max-w-3xl">
+      <ReadMore title="อ่านเพิ่ม: เครื่องยนต์ Halo และพื้นรถ">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>เครื่องยนต์เป็น V6 เทอร์โบ 1.6 ลิตร ปี 2026 ตัดชิ้นส่วนที่ผลิตไฟจากไอเสีย (MGU-H) ออก และเพิ่มกำลังมอเตอร์ไฟฟ้าที่ล้อหลัง (MGU-K) ทำให้สัดส่วนกำลังน้ำมันกับไฟฟ้าใกล้เคียงกันราวครึ่งต่อครึ่ง</li>
+          <li>Halo ต้องรับแรงได้ราว 12 ตันตามการทดสอบ</li>
+          <li>พื้นใต้ท้องรถใช้หลักที่เรียกว่า Ground Effect คือทำให้ลมใต้รถไหลเร็ว ความดันใต้รถจึงต่ำกว่าข้างบน ตัวรถเลยถูกกดลง</li>
+        </ul>
+      </ReadMore>
+    </div>
+  </Section>
+</SubPage>

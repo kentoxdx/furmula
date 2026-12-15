@@ -1,0 +1,300 @@
+[
+  {
+    "key": "redbull",
+    "title": "Red Bull Racing",
+    "pu": "Red Bull Ford",
+    "highlight": "ทีมของ Max Verstappen แชมป์โลก 4 สมัย (2021–2024) ปี 2026 เริ่มใช้เครื่องยนต์ที่ทำเองร่วมกับ Ford",
+    "colorClass": "bg-blue-700",
+    "ringClass": "ring-yellow-400",
+    "color": "0x141f3d",
+    "accentColor": "0xe10600",
+    "modelPath": "redbull2026.glb",
+    "drivers": [
+      {
+        "name": "Max Verstappen",
+        "no": "#3",
+        "wiki": "https://en.wikipedia.org/wiki/Max_Verstappen",
+        "flag": "nl",
+        "country": "เนเธอร์แลนด์"
+      },
+      {
+        "name": "Isack Hadjar",
+        "no": "#6",
+        "wiki": "https://en.wikipedia.org/wiki/Isack_Hadjar",
+        "flag": "fr",
+        "country": "ฝรั่งเศส"
+      }
+    ]
+  },
+  {
+    "key": "ferrari",
+    "title": "Scuderia Ferrari",
+    "pu": "Ferrari",
+    "highlight": "ทีมเก่าแก่และได้แชมป์มากที่สุดในประวัติศาสตร์ F1 แฟนเยอะที่สุด และมี Lewis Hamilton แชมป์โลก 7 สมัย",
+    "colorClass": "bg-red-600",
+    "ringClass": "ring-yellow-400",
+    "color": "0xc91e27",
+    "accentColor": "0xffd700",
+    "modelPath": "ferrari2026.glb",
+    "drivers": [
+      {
+        "name": "Charles Leclerc",
+        "no": "#16",
+        "wiki": "https://en.wikipedia.org/wiki/Charles_Leclerc",
+        "flag": "mc",
+        "country": "โมนาโก"
+      },
+      {
+        "name": "Lewis Hamilton",
+        "no": "#44",
+        "wiki": "https://en.wikipedia.org/wiki/Lewis_Hamilton",
+        "flag": "gb",
+        "country": "สหราชอาณาจักร"
+      }
+    ]
+  },
+  {
+    "key": "mclaren",
+    "title": "McLaren F1 Team",
+    "pu": "Mercedes",
+    "highlight": "แชมป์ทีมปี 2024 และ 2025 และ Lando Norris คือแชมป์นักแข่งปี 2025 จึงได้ใช้เบอร์ 1",
+    "colorClass": "bg-orange-500",
+    "ringClass": "ring-zinc-900",
+    "color": "0xff8000",
+    "accentColor": "0x101015",
+    "modelPath": "mclaren2026.glb",
+    "drivers": [
+      {
+        "name": "Lando Norris",
+        "no": "#1",
+        "wiki": "https://en.wikipedia.org/wiki/Lando_Norris",
+        "flag": "gb",
+        "country": "สหราชอาณาจักร"
+      },
+      {
+        "name": "Oscar Piastri",
+        "no": "#81",
+        "wiki": "https://en.wikipedia.org/wiki/Oscar_Piastri",
+        "flag": "au",
+        "country": "ออสเตรเลีย"
+      }
+    ]
+  },
+  {
+    "key": "mercedes",
+    "title": "Mercedes-AMG F1",
+    "pu": "Mercedes",
+    "highlight": "เคยได้แชมป์ทีม 8 ปีติดกัน (2014–2021) และมีดาวรุ่งชาวอิตาลี Kimi Antonelli",
+    "colorClass": "bg-teal-400",
+    "ringClass": "ring-zinc-200",
+    "color": "0x00d2be",
+    "accentColor": "0xe4e4e7",
+    "modelPath": "mercedes2026.glb",
+    "drivers": [
+      {
+        "name": "George Russell",
+        "no": "#63",
+        "wiki": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
+        "flag": "gb",
+        "country": "สหราชอาณาจักร"
+      },
+      {
+        "name": "Kimi Antonelli",
+        "no": "#12",
+        "wiki": "https://en.wikipedia.org/wiki/Andrea_Kimi_Antonelli",
+        "flag": "it",
+        "country": "อิตาลี"
+      }
+    ]
+  },
+  {
+    "key": "astonmartin",
+    "title": "Aston Martin Aramco",
+    "pu": "Honda",
+    "highlight": "มี Fernando Alonso แชมป์โลก 2 สมัย ปี 2026 จับมือ Honda และมี Adrian Newey นักออกแบบรถชื่อดังมาร่วมทีม",
+    "colorClass": "bg-emerald-800",
+    "ringClass": "ring-lime-400",
+    "color": "0x005a40",
+    "accentColor": "0xcedc00",
+    "modelPath": "astonmartin26.glb",
+    "drivers": [
+      {
+        "name": "Fernando Alonso",
+        "no": "#14",
+        "wiki": "https://en.wikipedia.org/wiki/Fernando_Alonso",
+        "flag": "es",
+        "country": "สเปน"
+      },
+      {
+        "name": "Lance Stroll",
+        "no": "#18",
+        "wiki": "https://en.wikipedia.org/wiki/Lance_Stroll",
+        "flag": "ca",
+        "country": "แคนาดา"
+      }
+    ]
+  },
+  {
+    "key": "williams",
+    "title": "Williams Racing",
+    "pu": "Mercedes",
+    "highlight": "ทีมของ Alex Albon ที่ลงแข่งในนามประเทศไทย",
+    "colorClass": "bg-blue-500",
+    "ringClass": "ring-cyan-300",
+    "color": "0x00a0de",
+    "accentColor": "0x041e42",
+    "modelPath": "williams2026.glb",
+    "drivers": [
+      {
+        "name": "Alexander Albon",
+        "no": "#23",
+        "wiki": "https://en.wikipedia.org/wiki/Alexander_Albon",
+        "flag": "th",
+        "country": "ไทย"
+      },
+      {
+        "name": "Carlos Sainz",
+        "no": "#55",
+        "wiki": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr.",
+        "flag": "es",
+        "country": "สเปน"
+      }
+    ]
+  },
+  {
+    "key": "racingbulls",
+    "title": "Racing Bulls",
+    "pu": "Red Bull Ford",
+    "highlight": "ทีมน้องของ Red Bull ที่ใช้ปั้นนักแข่งรุ่นใหม่ ปีนี้มีน้องใหม่ Arvid Lindblad",
+    "colorClass": "bg-sky-400",
+    "ringClass": "ring-zinc-200",
+    "color": "0x6699ff",
+    "accentColor": "0xffffff",
+    "modelPath": null,
+    "drivers": [
+      {
+        "name": "Liam Lawson",
+        "no": "#30",
+        "wiki": "https://en.wikipedia.org/wiki/Liam_Lawson",
+        "flag": "nz",
+        "country": "นิวซีแลนด์"
+      },
+      {
+        "name": "Arvid Lindblad",
+        "no": "#41",
+        "wiki": "https://en.wikipedia.org/wiki/Arvid_Lindblad",
+        "flag": "gb",
+        "country": "สหราชอาณาจักร"
+      }
+    ]
+  },
+  {
+    "key": "haas",
+    "title": "Haas F1 Team",
+    "pu": "Ferrari",
+    "highlight": "ทีมสัญชาติอเมริกันขนาดเล็กที่ใช้เครื่องยนต์ Ferrari มีดาวรุ่ง Oliver Bearman คู่กับรุ่นพี่ Esteban Ocon",
+    "note": "Esteban Ocon ถูกเปลี่ยนตัวตั้งแต่ GP เม็กซิโก 2026",
+    "colorClass": "bg-zinc-200",
+    "ringClass": "ring-red-500",
+    "color": "0xe2e8f0",
+    "accentColor": "0xe10600",
+    "modelPath": "haas2026.glb",
+    "drivers": [
+      {
+        "name": "Esteban Ocon",
+        "no": "#31",
+        "wiki": "https://en.wikipedia.org/wiki/Esteban_Ocon",
+        "flag": "fr",
+        "country": "ฝรั่งเศส"
+      },
+      {
+        "name": "Oliver Bearman",
+        "no": "#87",
+        "wiki": "https://en.wikipedia.org/wiki/Oliver_Bearman",
+        "flag": "gb",
+        "country": "สหราชอาณาจักร"
+      }
+    ]
+  },
+  {
+    "key": "alpine",
+    "title": "BWT Alpine F1 Team",
+    "pu": "Mercedes",
+    "highlight": "ทีมฝรั่งเศสในเครือ Renault ปี 2026 เปลี่ยนมาใช้เครื่องยนต์ Mercedes",
+    "colorClass": "bg-pink-400",
+    "ringClass": "ring-blue-400",
+    "color": "0xff87b2",
+    "accentColor": "0x0072bb",
+    "modelPath": "bwtalpine2026.glb",
+    "drivers": [
+      {
+        "name": "Pierre Gasly",
+        "no": "#10",
+        "wiki": "https://en.wikipedia.org/wiki/Pierre_Gasly",
+        "flag": "fr",
+        "country": "ฝรั่งเศส"
+      },
+      {
+        "name": "Franco Colapinto",
+        "no": "#43",
+        "wiki": "https://en.wikipedia.org/wiki/Franco_Colapinto",
+        "flag": "ar",
+        "country": "อาร์เจนตินา"
+      }
+    ]
+  },
+  {
+    "key": "audi",
+    "title": "Audi Revolut F1 Team",
+    "pu": "Audi",
+    "highlight": "แบรนด์รถเยอรมันที่รับช่วงทีม Sauber แล้วลงแข่งในชื่อตัวเองพร้อมเครื่องยนต์ของตัวเองเป็นปีแรกในปี 2026",
+    "colorClass": "bg-red-500",
+    "ringClass": "ring-zinc-300",
+    "color": "0xe10600",
+    "accentColor": "0x222222",
+    "modelPath": "audi2026.glb",
+    "drivers": [
+      {
+        "name": "Nico Hülkenberg",
+        "no": "#27",
+        "wiki": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg",
+        "flag": "de",
+        "country": "เยอรมนี"
+      },
+      {
+        "name": "Gabriel Bortoleto",
+        "no": "#5",
+        "wiki": "https://en.wikipedia.org/wiki/Gabriel_Bortoleto",
+        "flag": "br",
+        "country": "บราซิล"
+      }
+    ]
+  },
+  {
+    "key": "cadillac",
+    "title": "Cadillac Formula 1 Team",
+    "pu": "Ferrari",
+    "highlight": "ทีมที่ 11 น้องใหม่จากอเมริกา ปีแรกคือปี 2026 ใช้นักแข่งประสบการณ์สูงทั้งคู่",
+    "colorClass": "bg-blue-300",
+    "ringClass": "ring-zinc-200",
+    "color": "0x4a7cbf",
+    "accentColor": "0xe2e8f0",
+    "modelPath": "cadillac2026.glb",
+    "drivers": [
+      {
+        "name": "Sergio Pérez",
+        "no": "#11",
+        "wiki": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez",
+        "flag": "mx",
+        "country": "เม็กซิโก"
+      },
+      {
+        "name": "Valtteri Bottas",
+        "no": "#77",
+        "wiki": "https://en.wikipedia.org/wiki/Valtteri_Bottas",
+        "flag": "fi",
+        "country": "ฟินแลนด์"
+      }
+    ]
+  }
+]
